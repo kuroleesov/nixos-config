@@ -12,7 +12,6 @@ in
     rebuild = "nh os switch"; # пересобрать и применить
     rbt = "nh os test"; # применить без записи в загрузчик
     rbb = "nh os boot"; # применить после перезагрузки
-    upd = "nh os switch --update"; # обновить flake.lock + пересобрать
     nclean = "nh clean all --keep 5 --keep-since 7d"; # чистка старых поколений
     ns = "nh search"; # поиск пакетов
     nconf = "cd ${flake} && $EDITOR .";

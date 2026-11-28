@@ -76,7 +76,7 @@ All bindings are in `home/desktop/hypr/config/keybinds.lua`.
 |---|---|
 | `rebuild` | `nh os switch`: build and apply |
 | `rbt` | `nh os test`: apply without adding a boot entry |
-| `upd` | `nh os switch --update`: update `flake.lock`, then apply |
+| `upd` | Update `flake.lock`, then apply (`nh os switch --update`); if the new nixpkgs fails to build, retry with every input except nixpkgs |
 | `ndiff` | Package diff between the last two generations |
 | `nclean` | Delete old generations (keeps 5 and anything from the last 7 days) |
 | `dt` | `cd` into the repo |

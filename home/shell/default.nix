@@ -22,6 +22,30 @@
     trashy # корзина в терминале: rmt, rml, rmr, rme (aliases.nix); модуля Home Manager нет
     libnotify
     nixd # Nix LSP
+
+    # upd: обновить flake.lock + пересобрать; если со свежим nixpkgs не собирается
+    # (сломанный коммит в unstable), повторить, обновив всё, кроме nixpkgs
+    (writeShellApplication {
+      name = "upd";
+      runtimeInputs = [ jq ];
+      text = ''
+        cd ~/nixos-config
+        backup=$(mktemp)
+        trap 'rm -f "$backup"' EXIT
+        cp flake.lock "$backup"
+
+        if nh os switch --update; then exit 0; fi
+
+        echo "upd: со свежим nixpkgs не собралось, обновляю всё, кроме nixpkgs" >&2
+        cp "$backup" flake.lock
+        # входы с follows (nixpkgs-unstable) в root.inputs — массивы, их пропускаем
+        mapfile -t inputs < <(nix flake metadata --json . | jq -r '
+          .locks.nodes.root.inputs | to_entries[]
+          | select((.value | type) == "string" and .key != "nixpkgs") | .key')
+        nix flake update "''${inputs[@]}"
+        nh os switch
+      '';
+    })
   ];
 
   # Поля и вид для fetch; логотип берётся из fastfetch по дистрибутиву
