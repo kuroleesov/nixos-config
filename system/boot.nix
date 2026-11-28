@@ -10,6 +10,9 @@
   # иначе сообщения ядра до старта bootvine лезут на экран
   boot.consoleLogLevel = 3;
 
+  # журнал не больше 5 ГБ: journald сам удаляет старые архивы сверх лимита
+  services.journald.settings.Journal.SystemMaxUse = "5G";
+
   services.displayManager.ly = {
     enable = true;
     settings = {

@@ -83,9 +83,6 @@
     };
   };
 
-  # Функция tl — перевод через локальный LibreTranslate
-  xdg.configFile."fish/functions/tl.fish".source = ./tl.fish;
-
   programs.bash = {
     enable = true;
     enableCompletion = true;

@@ -76,7 +76,7 @@ All bindings are in `home/desktop/hypr/config/keybinds.lua`.
 |---|---|
 | `rebuild` | `nh os switch`: build and apply |
 | `rbt` | `nh os test`: apply without adding a boot entry |
-| `upd` | Update `flake.lock`, then apply (`nh os switch --update`); if the new nixpkgs fails to build, retry with every input except nixpkgs |
+| `upd` | Update `flake.lock`, then apply (`nh os switch --update`); if the new nixpkgs fails to build, retry with every input except nixpkgs. Ctrl+C restores the old `flake.lock` |
 | `ndiff` | Package diff between the last two generations |
 | `nclean` | Delete old generations (keeps 5 and anything from the last 7 days) |
 | `dt` | `cd` into the repo |
@@ -102,6 +102,7 @@ If a `rebuild` breaks the system, reboot and pick the previous generation in the
   ```
 
   Missing files are skipped. Copy the folder by hand when moving to another machine.
+- SSH server: on, key login only (no passwords, no root). Put your public key in `~/.ssh/authorized_keys` before logging in remotely, or change `services.openssh` in `system/network.nix`.
 
 To install something, add it to `system/packages.nix` (system-wide) or to a `home.packages` list under `home/` (per user). If NixOS or Home Manager has a `programs.<name>` module for it, use that instead.
 
@@ -157,10 +158,10 @@ flake.nix              inputs and host outputs
 hosts/<hostname>/      default.nix, meta.nix (username), hardware-configuration.nix
 system/                NixOS modules
   hardware/            GPU drivers
-  boot.nix             kernel, bootloader, ly
+  boot.nix             kernel, bootloader, ly, journal size limit (5 GB)
   desktop.nix          Hyprland, Plasma, portals
   compat.nix           nix-ld, AppImage support
-  network.nix          firewall, Avahi/UxPlay, Throne
+  network.nix          firewall, SSH, Avahi/UxPlay, Throne
   packages.nix         system packages
   ...                  audio, fonts, games, apps, locale, users, shell, nix
 home/                  Home Manager

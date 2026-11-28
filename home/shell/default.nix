@@ -32,6 +32,8 @@
         cd ~/nixos-config
         backup=$(mktemp)
         trap 'rm -f "$backup"' EXIT
+        # Ctrl+C посреди сборки: вернуть lock, иначе следующий upd примет сломанный nixpkgs за рабочий
+        trap 'cp "$backup" flake.lock; exit 130' INT TERM
         cp flake.lock "$backup"
 
         if nh os switch --update; then exit 0; fi

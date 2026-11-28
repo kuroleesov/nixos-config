@@ -225,9 +225,8 @@ NIX
       ;;
     oracle) cat <<'NIX'
 
-  # гость VirtualBox; хост-режим из system/apps.nix отключаем
+  # гость VirtualBox
   virtualisation.virtualbox.guest.enable = true;
-  virtualisation.virtualbox.host.enable = lib.mkForce false;
 NIX
       ;;
     vmware) cat <<'NIX'

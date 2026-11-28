@@ -35,10 +35,14 @@
   systemd.services.avahi-daemon.serviceConfig.ExecStartPre =
     "+${pkgs.coreutils}/bin/rm -f /run/avahi-daemon/pid";
 
-  # SSH-сервер; порт 22 открывается в файрволе сам (openFirewall по умолчанию)
+  # SSH-сервер; порт 22 открывается в файрволе сам (openFirewall по умолчанию). Вход только по ключу (~/.ssh/authorized_keys)
   services.openssh = {
     enable = true;
-    settings.PermitRootLogin = "no";
+    settings = {
+      PermitRootLogin = "no";
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+    };
   };
 
   programs.throne = {

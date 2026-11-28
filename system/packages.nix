@@ -64,7 +64,6 @@
     davinci-resolve
 
     # железо и диагностика
-    opentabletdriver
     pciutils # lspci
     usbutils # lsusb
     parted

@@ -6,7 +6,7 @@ hl.window_rule({ match = { class = "org.telegram.desktop" }, workspace = "2 sile
 hl.window_rule({ match = { class = "vesktop"}, workspace = "2 silent" })
 
 hl.window_rule({ match = { class = "osu!" }, workspace = "3 silent" })
-hl.window_rule({ match = { class = "codium" }, workspace = "3 silent" })
+hl.window_rule({ match = { class = "^(code|codium)$" }, workspace = "3 silent" })
 hl.window_rule({ match = { class = "dev.zed.Zed" }, workspace = "3 silent" })
 
 -- OBS Studio: тихо открывается на special:magic, плавающий, фиксированного размера, по центру

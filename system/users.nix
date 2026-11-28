@@ -12,7 +12,6 @@
       "audio"
       "input"
       "kvm"
-      "vboxusers"
     ];
   };
 }

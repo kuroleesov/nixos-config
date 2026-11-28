@@ -49,6 +49,9 @@
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
 
+  # OpenTabletDriver для Wacom CTL-472: демон и udev-правила; модуль ядра wacom уходит в blacklist
+  hardware.opentabletdriver.enable = true;
+
   users.users.${user}.description = "k";
 
   system.stateVersion = "26.05"; # Не менять

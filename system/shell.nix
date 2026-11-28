@@ -3,9 +3,10 @@
   programs.fish = {
     enable = true;
 
-    # Home Manager переопределяет эти настройки для пользователей, но для root они остаются
+    # Home Manager переопределяет эти настройки для пользователей, но для root они остаются.
+    # Не «ls = la»: встроенная la из fish сама зовёт ls, и выходит бесконечная рекурсия
     shellAliases = {
-      "ls" = "la";
+      "ls" = "ls -lAh";
     };
 
     interactiveShellInit = ''

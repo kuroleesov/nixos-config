@@ -1,4 +1,4 @@
-# Приложения с системной частью: Firefox, Claude Desktop, Flatpak, VirtualBox, LocalSend, D-Bus-сервисы
+# Приложения с системной частью: Firefox, Claude Desktop, Flatpak, LocalSend, D-Bus-сервисы
 {
   pkgs,
   lib,
@@ -51,8 +51,6 @@
       flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
     '';
   };
-
-  virtualisation.virtualbox.host.enable = true;
 
   programs.localsend = {
     enable = true;
