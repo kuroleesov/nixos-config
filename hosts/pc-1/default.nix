@@ -1,5 +1,5 @@
 # pc-1: i5-12400F (без встроенной графики), RTX 4060, мониторы DP-2 + HDMI-A-1
-{ config, user, ... }:
+{ config, pkgs, user, ... }:
 
 {
   imports = [
@@ -35,9 +35,15 @@
   # Нижняя граница 1000 МГц, верхнюю не ограничиваем; в простое карта ест на несколько ватт больше
   systemd.services.gpu-min-clock = {
     description = "Lock NVIDIA minimum graphics clock";
-    wantedBy = [ "multi-user.target" ];
+    # lact 0.10 стоит After=multi-user.target, поэтому от multi-user.target был бы цикл и systemd выкидывал юнит
+    wantedBy = [ "graphical.target" ];
     after = [ "lactd.service" ];
-    serviceConfig.Type = "oneshot";
+    serviceConfig = {
+      Type = "oneshot";
+      # после обновления драйвера до перезагрузки загружен старый модуль ядра и nvidia-smi падает
+      # с «Driver/library version mismatch», что валило активацию switch; в этом случае юнит пропускается
+      ExecCondition = "${pkgs.gnugrep}/bin/grep -qF ' ${config.hardware.nvidia.package.version} ' /proc/driver/nvidia/version";
+    };
     script = "${config.hardware.nvidia.package.bin}/bin/nvidia-smi --lock-gpu-clocks=1000,3000";
   };
   # shortcut: не проверял, сбрасывает ли сон блокировку частот; переприменяем после пробуждения на всякий случай
