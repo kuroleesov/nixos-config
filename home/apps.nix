@@ -1,5 +1,29 @@
 # Прикладные программы: Anki, KeePassXC, LibreOffice, мессенджеры, торренты, vysh (SSH) и утилиты
 { pkgs, inputs, ... }:
+let
+  # WebView (мини-приложения ботов) в Telegram-клиентах на NVIDIA + Wayland с WebKitGTK 2.54 падает с Error 71
+  # или рисуется пустым. Помогает выключить explicit sync и Skia-композитинг WebKit; WEBKIT_DISABLE_DMABUF_RENDERER
+  # не подходит: краш уходит, но страница рисуется только под курсором.
+  # https://github.com/telegramdesktop/tdesktop/issues/31424
+  # D-Bus-сервис тоже перенаправляем на обёртку: уведомления и tg://-ссылки запускают клиент через D-Bus
+  fixWebview =
+    pkg: bin: service:
+    pkgs.symlinkJoin {
+      inherit (pkg) name;
+      paths = [ pkg ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram "$out/bin/${bin}" \
+          --set __NV_DISABLE_EXPLICIT_SYNC 1 \
+          --set WEBKIT_USE_SKIA_FOR_COMPOSITION 0
+
+        service=share/dbus-1/services/${service}.service
+        rm "$out/$service"
+        substitute "${pkg}/$service" "$out/$service" \
+          --replace-fail "${pkg}/bin/${bin}" "$out/bin/${bin}"
+      '';
+    };
+in
 {
   imports = [ inputs.vysh.homeModules.default ];
 
@@ -10,24 +34,8 @@
     pkgs.qbittorrent
     pkgs.proton-authenticator
 
-    (pkgs.symlinkJoin {
-      name = "telegram-desktop";
-      paths = [ pkgs.telegram-desktop ];
-      nativeBuildInputs = [ pkgs.makeWrapper ];
-
-      # явная синхронизация (explicit sync) ломает WebView в Telegram на NVIDIA + Wayland → отключаем её
-      # https://github.com/telegramdesktop/tdesktop/issues/31055
-      # https://github.com/telegramdesktop/tdesktop/issues/31424
-      postBuild = ''
-        wrapProgram "$out/bin/Telegram" \
-          --set __NV_DISABLE_EXPLICIT_SYNC 1
-
-        service=share/dbus-1/services/org.telegram.desktop.service
-        rm "$out/$service"
-        substitute "${pkgs.telegram-desktop}/$service" "$out/$service" \
-          --replace-fail "${pkgs.telegram-desktop}/bin/Telegram" "$out/bin/Telegram"
-      '';
-    })
+    (fixWebview pkgs.telegram-desktop "Telegram" "org.telegram.desktop")
+    (fixWebview pkgs.ayugram-desktop "AyuGram" "com.ayugram.desktop")
   ];
 
   programs.anki = {

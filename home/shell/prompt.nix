@@ -35,7 +35,7 @@
         behind = "⇣$count";
         diverged = "⇕";
         untracked = "?$count";
-        stashed = "$";
+        stashed = "\\$"; # голый $ starship считает началом переменной и не рисует модуль
         modified = "!$count";
         staged = "+$count";
         deleted = "✘$count";

@@ -27,7 +27,6 @@ in
     # --- nix ---
     nrepl = "nix repl --expr 'import <nixpkgs> {}'";
     nsh = "nix-shell --run fish -p"; # nsh htop cowsay — временное окружение
-    nr = "nix run nixpkgs#"; # nr hello — запустить без установки (без пробела!)
     nix-update = "nix flake update";
     nix-search = "nix search nixpkgs";
     nix-gc = "sudo nix-store --gc";

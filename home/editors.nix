@@ -66,12 +66,10 @@
             "nixd"
             "!nil"
           ]; # nixd вместо nil
+          # тот же nixfmt, что и `nix fmt`; alejandra не установлен
           formatter.external = {
-            command = "alejandra";
-            arguments = [
-              "--quiet"
-              "--"
-            ];
+            command = "nixfmt";
+            arguments = [ "-" ];
           };
         };
         Python = {

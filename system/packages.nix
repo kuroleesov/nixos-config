@@ -48,9 +48,8 @@
     cava
     vscode
     vesktop
-    discord-canary
+    fluxer-bin
     obs-studio
-    ayugram-desktop
     easyeffects
     spotify
     nicotine-plus
