@@ -38,7 +38,21 @@
     );
   };
 
-  programs.claude-desktop.enable = true;
+  programs.claude-desktop = {
+    enable = true;
+    # На Hyprland Electron не узнаёт окружение и берёт хранилище basic_text: safeStorage выключен,
+    # токены живут только в памяти, и после каждого перезапуска надо входить заново.
+    # Флаг направляет его в gnome-keyring. .desktop в пакете вызывает bin/claude-desktop по полному пути,
+    # поэтому флаг вшит в сам лаунчер, а не в отдельную обёртку
+    package =
+      inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop.overrideAttrs
+        (old: {
+          postFixup = old.postFixup + ''
+            substituteInPlace "$out/bin/claude-desktop" \
+              --replace-fail 'exec "$wrapped" "$@"' 'exec "$wrapped" --password-store=gnome-libsecret "$@"'
+          '';
+        });
+  };
 
   # Flatpak + Flathub (приложения ставятся: flatpak install flathub <id>)
   services.flatpak.enable = true;

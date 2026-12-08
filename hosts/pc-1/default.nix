@@ -1,5 +1,10 @@
 # pc-1: i5-12400F (без встроенной графики), RTX 4060, мониторы DP-2 + HDMI-A-1
-{ config, pkgs, user, ... }:
+{
+  config,
+  pkgs,
+  user,
+  ...
+}:
 
 {
   imports = [
@@ -48,6 +53,41 @@
   };
   # shortcut: не проверял, сбрасывает ли сон блокировку частот; переприменяем после пробуждения на всякий случай
   powerManagement.resumeCommands = "systemctl restart --no-block gpu-min-clock.service";
+
+  # Dual-boot с Windows 11: она держит аппаратные часы (RTC) в местном времени, Linux тоже
+  time.hardwareClockInLocalTime = true;
+  # в этом режиме ни systemd-timesyncd, ни ядро не пишут время в RTC, а save-hwclock из nixpkgs убран;
+  # без записи RTC остаётся в UTC и Windows после перезагрузки отстаёт на часовой пояс.
+  # Поэтому после каждой NTP-синхронизации записываем местное время в RTC сами
+  # acpi_tad (ACPI-часы прошивки) отбирает у CMOS-часов rtc0 и /dev/rtc, а запись в него падает с EIO;
+  # без него rtc0 — rtc_cmos, и hwclock пишет в настоящие часы
+  boot.blacklistedKernelModules = [ "acpi_tad" ];
+  # модулем rtc_cmos грузится уже после того, как systemd сдвинул часы на пояс, и выставляет их из RTC
+  # заново как UTC (+3 ч до первой NTP-синхронизации); из initrd он успевает раньше этого сдвига
+  boot.initrd.kernelModules = [ "rtc_cmos" ];
+  systemd.services.sync-rtc-localtime = {
+    description = "Write NTP-synchronized system time to RTC in local time";
+    after = [ "systemd-timesyncd.service" ];
+    wantedBy = [ "multi-user.target" ];
+    unitConfig = {
+      # synchronized появляется после первой синхронизации, до неё RTC не трогаем
+      ConditionPathExists = [
+        "/dev/rtc"
+        "/run/systemd/timesync/synchronized"
+      ];
+      StartLimitIntervalSec = 0;
+    };
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.util-linux}/bin/hwclock --systohc --localtime --noadjfile";
+    };
+  };
+  # timesyncd трогает этот файл после каждой успешной синхронизации
+  systemd.paths.sync-rtc-localtime = {
+    description = "Watch NTP synchronization state to update local RTC";
+    wantedBy = [ "multi-user.target" ];
+    pathConfig.PathChanged = "/run/systemd/timesync/synchronized";
+  };
 
   networking.hostName = "pc-1";
 
