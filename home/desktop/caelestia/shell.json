@@ -1,0 +1,140 @@
+{
+    "appearance": {
+        "transparency": {
+            "enabled": true
+        }
+    },
+    "background": {
+        "wallpaperEnabled": true
+    },
+    "bar": {
+        "entries": [
+            {
+                "enabled": false,
+                "id": "logo"
+            },
+            {
+                "enabled": true,
+                "id": "workspaces"
+            },
+            {
+                "enabled": true,
+                "id": "spacer"
+            },
+            {
+                "enabled": true,
+                "id": "activeWindow"
+            },
+            {
+                "enabled": true,
+                "id": "spacer"
+            },
+            {
+                "enabled": true,
+                "id": "tray"
+            },
+            {
+                "enabled": true,
+                "id": "clock"
+            },
+            {
+                "enabled": true,
+                "id": "statusIcons"
+            },
+            {
+                "enabled": true,
+                "id": "power"
+            }
+        ],
+        "statusIcons": [
+            {
+                "enabled": true,
+                "id": "lockStatus"
+            },
+            {
+                "enabled": false,
+                "id": "audio"
+            },
+            {
+                "enabled": false,
+                "id": "microphone"
+            },
+            {
+                "enabled": true,
+                "id": "kbLayout"
+            },
+            {
+                "enabled": true,
+                "id": "network"
+            },
+            {
+                "enabled": true,
+                "id": "bluetooth"
+            },
+            {
+                "enabled": false,
+                "id": "battery"
+            }
+        ],
+        "workspaces": {
+            "specialWorkspaceIcons": [
+                {
+                    "flags": "",
+                    "icon": "star",
+                    "name": "special",
+                    "regex": ""
+                },
+                {
+                    "flags": "",
+                    "icon": "forum",
+                    "name": "communication",
+                    "regex": ""
+                },
+                {
+                    "flags": "",
+                    "icon": "send",
+                    "name": "ayugram",
+                    "regex": ""
+                },
+                {
+                    "flags": "",
+                    "icon": "music_cast",
+                    "name": "music",
+                    "regex": ""
+                },
+                {
+                    "flags": "",
+                    "icon": "checklist",
+                    "name": "todo",
+                    "regex": ""
+                },
+                {
+                    "flags": "",
+                    "icon": "monitor_heart",
+                    "name": "sysmon",
+                    "regex": ""
+                }
+            ]
+        }
+    },
+    "border": {
+        "rounding": 12,
+        "thickness": 2
+    },
+    "dashboard": {
+        "dragThreshold": 120,
+        "showOnHover": true
+    },
+    "launcher": {
+        "dragThreshold": 120,
+        "showOnHover": false
+    },
+    "paths": {
+        "wallpaperDir": "~/Pictures/Wallpapers"
+    },
+    "sidebar": {
+        "dragThreshold": 140,
+        "minHoverThreshold": 600,
+        "showOnHover": false
+    }
+}

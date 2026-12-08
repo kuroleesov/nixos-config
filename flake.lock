@@ -28,11 +28,11 @@
       },
       "locked": {
         "dir": "pkgs/firefox-addons",
-        "lastModified": 1795838584,
-        "narHash": "sha256-Y1K13hFiCuqQr1Mosolh+3Bvn+l3VGHdDBn8zwC0lCU=",
+        "lastModified": 1796702573,
+        "narHash": "sha256-jBRawOV6IFUgUfutWDzXuW8JSiSZTHPwAndRYkhDM5g=",
         "owner": "rycee",
         "repo": "nur-expressions",
-        "rev": "644a9604258e90611baf6023ec19448cff8f4102",
+        "rev": "358306efa2fa10186c98a41d1bfe9ceeb8b1f4a5",
         "type": "gitlab"
       },
       "original": {
@@ -49,11 +49,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795827905,
-        "narHash": "sha256-Udjs2j0EkvK+qGXKHRIQwXWRgzNBIl4oXSUktuOzbmQ=",
+        "lastModified": 1796710576,
+        "narHash": "sha256-CtXp+8J+20o1ujJIWB8DDrRlKYeEKhdS8BHajrOI93E=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "5f5abf5eb8de62d954232f3797b5bf4505656b91",
+        "rev": "8eb1f6c4d3ab977a0d154dd4f057cdebefaacc1e",
         "type": "github"
       },
       "original": {
@@ -70,11 +70,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795808178,
-        "narHash": "sha256-quyQReULMzbwJY2ucqcK+7V9gDN613lBFAtlhtLKKyA=",
+        "lastModified": 1796667595,
+        "narHash": "sha256-s9hiennyJ6KiIFzqirf06NSZPv3doiljNOdwgJAdEWs=",
         "owner": "Lemonochka",
         "repo": "keqdroid",
-        "rev": "9694d5a6f03111d018d249b986d3dcaf38804bec",
+        "rev": "490e085b21ecf9f61f9a5a8f6bb1ce88000b8800",
         "type": "github"
       },
       "original": {
@@ -91,11 +91,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795345257,
-        "narHash": "sha256-p1dA8lUFQTLJfDI2gaTZQ+CcMKw3nxvyHNbwpVMy2rY=",
+        "lastModified": 1796554698,
+        "narHash": "sha256-HD+gzu9E9NDrh3T5CaZiCwP5JRKhu3PpNLgGcw9EtDk=",
         "owner": "nix-community",
         "repo": "nix-index-database",
-        "rev": "905f3e6f1e78165e79457c0bbe7ec4b885a5fce1",
+        "rev": "8b44a868d76dad6f757029e918541b3803a3539d",
         "type": "github"
       },
       "original": {
@@ -126,11 +126,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1795761588,
-        "narHash": "sha256-lyvlcjA/bJySrgwKiEoIYFNkDJM6aOck6/9gGRm9He4=",
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "type": "github"
       },
       "original": {
@@ -147,11 +147,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795340328,
-        "narHash": "sha256-tmhgs/zY2mHYDJ21T8nmxD+uQVO2BjlRrXfLjTx2EEo=",
+        "lastModified": 1796386428,
+        "narHash": "sha256-/+E2i/XJHsVm8XBzZR5eON5eFfSKPRoDR7dPdhxCCkQ=",
         "owner": "repinek",
         "repo": "osu-lazer-flake",
-        "rev": "85591c5c453be888f5ead12f6ff4256721c30b53",
+        "rev": "13c8a49b4fe64c408ce80e7ee528df745e9f8bb4",
         "type": "github"
       },
       "original": {
@@ -173,7 +173,10 @@
           "nixpkgs"
         ],
         "osu-lazer": "osu-lazer",
-        "vysh": "vysh"
+        "vysh": "vysh",
+        "caelestia-shell": "caelestia-shell",
+        "caelestia-dots": "caelestia-dots",
+        "silentSDDM": "silentSDDM"
       }
     },
     "vysh": {
@@ -183,16 +186,142 @@
         ]
       },
       "locked": {
-        "lastModified": 1795729819,
-        "narHash": "sha256-2EVVyqC3huugPtDGZw7pxmbviVirKeygk0eiHcyLJ0U=",
+        "lastModified": 1796370634,
+        "narHash": "sha256-7fY+9+1X82p17f2YT8NKdcDsgwO0lV7DzXGX4FegJSQ=",
         "owner": "vyto4ka",
         "repo": "vysh",
-        "rev": "33f9174b86c77752e3c64eccc9f3c90087798a3c",
+        "rev": "52a91e6d56d7b5c68facc31707010cdd3ae569aa",
         "type": "github"
       },
       "original": {
         "owner": "vyto4ka",
         "repo": "vysh",
+        "type": "github"
+      }
+    },
+    "caelestia-shell": {
+      "inputs": {
+        "caelestia-cli": "caelestia-cli",
+        "m3shapes": "m3shapes",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "quickshell": "quickshell"
+      },
+      "locked": {
+        "lastModified": 1795449321,
+        "narHash": "sha256-LIUOZFwfsaO/9yxa/byduaY8RhF6f+ZUO/QUc0lqG5g=",
+        "owner": "caelestia-dots",
+        "repo": "shell",
+        "rev": "1e44367c34ee36607b1d3d5f93cd28c35c3aaa8c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "caelestia-dots",
+        "repo": "shell",
+        "type": "github"
+      }
+    },
+    "caelestia-cli": {
+      "inputs": {
+        "caelestia-shell": [
+          "caelestia-shell"
+        ],
+        "nixpkgs": [
+          "caelestia-shell",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795243217,
+        "narHash": "sha256-cw2UtI7X4a66YPJfVDAaJyb2vh4laQmO5BWyWRQ+Wgo=",
+        "owner": "caelestia-dots",
+        "repo": "cli",
+        "rev": "c4e1b09c2922ebe2f543f7298b91a10681160eec",
+        "type": "github"
+      },
+      "original": {
+        "owner": "caelestia-dots",
+        "repo": "cli",
+        "type": "github"
+      }
+    },
+    "quickshell": {
+      "inputs": {
+        "nixpkgs": [
+          "caelestia-shell",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792651682,
+        "narHash": "sha256-TiCGqLMpNIy7FERewgfKVluPsLVF96uc6x6xwZnMjdQ=",
+        "ref": "refs/heads/master",
+        "rev": "9b0f339b19057f4731bf3b48293307d7ef241671",
+        "revCount": 879,
+        "type": "git",
+        "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
+      }
+    },
+    "m3shapes": {
+      "inputs": {
+        "nixpkgs": [
+          "caelestia-shell",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1787906858,
+        "narHash": "sha256-YZelgEZflFNwGutX4/tIzBdbOeghJgE2oDw0uWYGxns=",
+        "owner": "soramanew",
+        "repo": "m3shapes",
+        "rev": "32ad9ce328bb77ed349b40a3be10ee9ea610b8ab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "soramanew",
+        "repo": "m3shapes",
+        "rev": "32ad9ce328bb77ed349b40a3be10ee9ea610b8ab",
+        "type": "github"
+      }
+    },
+    "caelestia-dots": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793723847,
+        "narHash": "sha256-1XnYxr8L/qyviOWn15JvSptvialjdqkLDB1qg8VL0GE=",
+        "owner": "caelestia-dots",
+        "repo": "caelestia",
+        "rev": "01d2df329240be60148d25804690779a078c6378",
+        "type": "github"
+      },
+      "original": {
+        "owner": "caelestia-dots",
+        "repo": "caelestia",
+        "type": "github"
+      }
+    },
+    "silentSDDM": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793825007,
+        "narHash": "sha256-0bYPQwI4+vkIGMHMBgawx1lpoV8XFpGhDyZFXM6T5b4=",
+        "owner": "uiriansan",
+        "repo": "SilentSDDM",
+        "rev": "d179078e88cde18195b82841d3e879949b06faa8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "uiriansan",
+        "repo": "SilentSDDM",
         "type": "github"
       }
     }

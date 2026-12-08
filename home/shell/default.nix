@@ -38,12 +38,13 @@
 
         if nh os switch --update; then exit 0; fi
 
-        echo "upd: со свежим nixpkgs не собралось, обновляю всё, кроме nixpkgs" >&2
+        echo "upd: со свежим nixpkgs не собралось, обновляю всё, кроме nixpkgs и Caelestia" >&2
         cp "$backup" flake.lock
-        # входы с follows (nixpkgs-unstable) в root.inputs — массивы, их пропускаем
+        # входы с follows (nixpkgs-unstable) в root.inputs — массивы, их пропускаем;
+        # caelestia-* тоже: патчи в home/desktop/caelestia.nix привязаны к её версии и могут не наложиться
         mapfile -t inputs < <(nix flake metadata --json . | jq -r '
           .locks.nodes.root.inputs | to_entries[]
-          | select((.value | type) == "string" and .key != "nixpkgs") | .key')
+          | select((.value | type) == "string" and .key != "nixpkgs" and (.key | startswith("caelestia") | not)) | .key')
         nix flake update "''${inputs[@]}"
         nh os switch
       '';

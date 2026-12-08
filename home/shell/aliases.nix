@@ -104,7 +104,7 @@ in
 
     # --- Hyprland ---
     hr = "hyprctl reload";
-    hconf = "$EDITOR ${flake}/home/desktop/hypr/hyprland.lua";
+    hconf = "$EDITOR ${flake}/home/desktop/caelestia/hypr-user.lua";
     clients = "hyprctl clients";
 
     # --- kitty ---

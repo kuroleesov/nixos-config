@@ -41,19 +41,6 @@
       "ru"
     ];
 
-    # Хост Pywalfox встроен в Noctalia; `noctalia firefox-theme` пишет манифест только в ~/.mozilla и к старому пути в /nix/store
-    nativeMessagingHosts = [
-      (pkgs.writeTextDir "lib/mozilla/native-messaging-hosts/pywalfox.json" (
-        builtins.toJSON {
-          name = "pywalfox";
-          description = "Noctalia Firefox theme native messaging host";
-          path = "${pkgs.noctalia}/bin/.noctalia-wrapped";
-          type = "stdio";
-          allowed_extensions = [ "pywalfox@frewacom.org" ];
-        }
-      ))
-    ];
-
     profiles."pc-1" = {
       id = 0;
       name = "pc-1";
@@ -154,7 +141,6 @@
         darkreader
         proton-pass
         refined-github
-        # только цвета: CSS-тему Noctalia в userChrome не подключаем, она портит интерфейс
         pywalfox
         clearurls
         sidebery
@@ -209,7 +195,7 @@
         "layout.css.devPixelsPerPx" = 1.2;
 
         "privacy.resistFingerprinting" = true;
-        "privacy.resistFingerprinting.letterboxing" = true;
+        "privacy.resistFingerprinting.letterboxing" = false; # без рамок вокруг страницы; размер окна сайтам теперь виден
         "privacy.sanitize.sanitizeOnShutdown" = false;
 
         # Trusted Recursive Resolver (DNS over HTTPS)

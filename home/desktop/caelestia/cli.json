@@ -1,0 +1,32 @@
+{
+  "theme": {
+    "enableChromium": false
+  },
+  "toggles": {
+    "communication": {
+      "discord": {
+        "enable": true,
+        "match": [
+          { "class": "vesktop" },
+          { "class": "discord" }
+        ],
+        "command": ["vesktop"],
+        "move": true
+      }
+    },
+    "todo": {
+      "todoist": {
+        "enable": false
+      },
+      "obsidian": {
+        "enable": true,
+        "match": [
+          { "class": "obsidian" },
+          { "class": "Obsidian" }
+        ],
+        "command": ["obsidian"],
+        "move": true
+      }
+    }
+  }
+}

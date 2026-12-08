@@ -1,4 +1,4 @@
-# Тема: GTK, Qt и курсор (цвета задаёт Noctalia)
+# Курсор и тема для Flatpak (GTK, Qt и цвета задаёт Caelestia)
 { config, pkgs, ... }:
 
 {
@@ -6,38 +6,10 @@
     adw-gtk3
   ];
 
-  gtk = {
-    enable = true;
-    # Noctalia применяет KDE-схему через plasma-apply-colorscheme, он заменяет симлинк ~/.gtkrc-2.0 обычным файлом,
-    # и второй hm-backup валит активацию
-    gtk2.force = true;
-    iconTheme = {
-      name = "Papirus-Dark";
-      package = pkgs.papirus-icon-theme;
-    };
-    font = {
-      name = "Google Sans Flex";
-      size = 10;
-    };
-    gtk3.extraConfig = {
-      gtk-application-prefer-dark-theme = true;
-    };
-    gtk4.extraConfig = {
-      gtk-application-prefer-dark-theme = true;
-    };
-  };
+  # GTK, Qt, иконки и цвета задаёт Caelestia (caelestia scheme) через dconf и qtengine:
+  # модули gtk/qt Home Manager делали бы эти файлы симлинками только для чтения
 
-  dconf.settings."org/gnome/desktop/interface" = {
-    color-scheme = "prefer-dark";
-    gtk-theme = "adw-gtk3";
-  };
-
-  qt = {
-    enable = true;
-    platformTheme.name = "qtct";
-  };
-
-  # Прячем из меню приложений настройки qt5ct/qt6ct: темой управляет Noctalia
+  # Прячем из меню приложений настройки qt5ct/qt6ct
   xdg.dataFile = {
     "applications/qt5ct.desktop".text = ''
       [Desktop Entry]
@@ -53,24 +25,9 @@
     '';
   };
 
-  # Цветовая схема Qt берётся из файлов Noctalia
-  xdg.configFile = {
-    "qt5ct/qt5ct.conf".text = ''
-      [Appearance]
-      custom_palette=true
-      color_scheme_path=${config.home.homeDirectory}/.config/qt5ct/colors/noctalia.conf
-    '';
-
-    "qt6ct/qt6ct.conf".text = ''
-      [Appearance]
-      custom_palette=true
-      color_scheme_path=${config.home.homeDirectory}/.config/qt6ct/colors/noctalia.conf
-    '';
-  };
-
   home.pointerCursor = {
     enable = true;
-    gtk.enable = true;
+    gtk.enable = false; # курсор GTK задаёт Caelestia через gsettings
     x11.enable = true;
     name = "Bibata-Modern-Classic";
     package = pkgs.bibata-cursors;
@@ -79,7 +36,7 @@
   };
 
   # Общие настройки всех Flatpak: песочница не видит хост, поэтому темы, иконки, настройки GTK/Qt (их красит
-  # Noctalia), fontconfig и курсор пробрасываются руками. Qt — только через портал: иначе GTK-диалог
+  # Caelestia), fontconfig и курсор пробрасываются руками. Qt — только через портал: иначе GTK-диалог
   # нарисуется внутри песочницы и будет видеть только её файлы
   xdg.dataFile."flatpak/overrides/global".text = ''
     [Context]

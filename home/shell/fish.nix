@@ -11,14 +11,66 @@
       for f in ~/nixos-config/private/*.fish
           source $f
       end
+
+      # цвета терминала из текущей схемы Caelestia
+      cat ~/.local/state/caelestia/sequences.txt 2>/dev/null
     '';
 
     # alias не подходит: fish не принимает функцию с именем «-»
     shellAbbrs."-" = "cd -";
 
     functions = {
-      # Приветствие — fastfetch
-      fish_greeting = "fastfetch";
+      # Приветствие — мини-fastfetch; полный по `ff`
+      fish_greeting = "fastfetch --config ~/.config/fastfetch/mini.jsonc";
+
+      # Метка начала промпта: в foot прыжки между командами по Ctrl+Shift+z/x
+      mark_prompt_start = {
+        onEvent = "fish_prompt";
+        body = ''echo -en "\\e]133;A\\e\\\\"'';
+      };
+
+      # blur [on|off|reset|<size> [passes]] — блюр Hyprland на лету; без аргумента переключает
+      blur = ''
+        if test (count $argv) -eq 0
+            if test (hyprctl getoption decoration:blur:enabled -j | jq -r '.bool') = true
+                set argv off
+            else
+                set argv on
+            end
+        end
+        switch $argv[1]
+            case on
+                hyprctl eval 'hl.config({ decoration = { blur = { enabled = true } } })' >/dev/null
+                echo 'Блюр: включён'
+            case off
+                hyprctl eval 'hl.config({ decoration = { blur = { enabled = false } } })' >/dev/null
+                echo 'Блюр: выключен'
+            case reset
+                hyprctl reload >/dev/null
+                echo 'Блюр: как в конфиге'
+            case '*'
+                set -l extra
+                test (count $argv) -ge 2; and set extra ", passes = $argv[2]"
+                hyprctl eval "hl.config({ decoration = { blur = { enabled = true, size = $argv[1]$extra } } })" >/dev/null
+                echo "Блюр: size = $argv[1]$extra"
+        end
+      '';
+
+      # eco [on|off] — без блюра и теней + power-saver; off возвращает конфиг и balanced
+      eco = ''
+        switch "$argv[1]"
+            case off
+                hyprctl reload >/dev/null
+                powerprofilesctl set balanced
+                echo 'Эко-режим: выключен'
+            case ''' on
+                hyprctl eval 'hl.config({ decoration = { blur = { enabled = false }, shadow = { enabled = false } } })' >/dev/null
+                powerprofilesctl set power-saver
+                echo 'Эко-режим: включён'
+            case '*'
+                echo 'Использование: eco [on|off]'
+        end
+      '';
 
       # Клавиши из zsh, которых нет в fish из коробки
       fish_user_key_bindings = ''

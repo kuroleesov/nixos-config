@@ -19,6 +19,8 @@ in
     packages = with pkgs; [
       nerd-fonts.jetbrains-mono
       nerd-fonts.fira-code
+      nerd-fonts.caskaydia-cove # моно Caelestia
+      rubik # интерфейс Caelestia
       inter
       google-sans-flex
       material-symbols
@@ -33,11 +35,15 @@ in
     ];
     fontconfig.defaultFonts = {
       sansSerif = [
+        "Rubik"
         "Google Sans Flex"
         "Inter"
         "Noto Sans"
       ];
-      monospace = [ "JetBrainsMono Nerd Font" ];
+      monospace = [
+        "JetBrainsMono Nerd Font"
+        "CaskaydiaCove Nerd Font"
+      ];
       emoji = [ "Noto Color Emoji" ];
     };
   };

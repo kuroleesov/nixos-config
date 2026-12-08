@@ -1,7 +1,7 @@
 # NixOS Configuration
 >**Warning** These dotfiles were mostly vibecoded, so be careful.
 
-My NixOS flake: Hyprland with the Noctalia shell, Fish, Home Manager. It's built for my own machines, so read through it before running it on yours.
+My NixOS flake: Hyprland with the Caelestia shell, Fish, Home Manager. It's built for my own machines, so read through it before running it on yours.
 
 The guide assumes NixOS is already installed and working. It replaces system packages and settings, so back up anything you care about first.
 
@@ -34,7 +34,7 @@ When it finishes, reboot.
 
 ## First login
 
-The login screen is ly, and the default session is Hyprland (UWSM). If Hyprland doesn't start, pick Plasma in the session list.
+The login screen is SDDM (SilentSDDM theme), and the default session is Hyprland (UWSM). If Hyprland doesn't start, pick Plasma in the session list.
 
 ### Keybindings
 
@@ -42,33 +42,29 @@ The login screen is ly, and the default session is Hyprland (UWSM). If Hyprland 
 
 | Keys | Action |
 |---|---|
-| `Super + Enter`, `Super + Q` | Terminal (Kitty) |
-| `Super + Space`, `Super + D` | App launcher |
-| `Super + B` / `Super + E` | Browser / file manager |
-| `Super + M` | btop |
-| `Super + C` | Close window |
+| `Super` (tap) | App launcher |
+| `Super + T` | Terminal (foot) |
+| `Super + W` / `Super + E` / `Super + C` | Browser (LibreWolf) / file manager (Nemo) / editor (Zed) |
+| `Super + Q` | Close window |
 | `Super + F` | Fullscreen |
-| `Super + V` | Toggle floating |
+| `Super + Alt + Space` | Toggle floating |
 | `Super + 1` … `Super + 0` | Go to workspace 1-10 |
-| `Super + Shift + 1` … `0` | Move window to workspace |
-| `Super + arrows` | Focus window |
-| `Super + Shift + arrows` | Move window |
-| `Super + Ctrl + arrows` | Resize window |
-| `Super + S` / `Super + Shift + S` | Show / move window to the scratchpad workspace |
-| `Super + Tab` | Window switcher |
-| `Super + A` | Control center (audio, network, Bluetooth) |
-| `Super + N` | Notifications |
-| `Super + Shift + V` | Clipboard history |
-| `Super + W` | Wallpapers |
-| `Super + ,` | Noctalia settings |
+| `Super + Alt + 1` … `0` / `Super + Shift + 1` … `0` | Move window to workspace / move without following |
+| `Super + arrows` / `Super + Shift + arrows` | Focus / move window |
+| `Super + S` | Scratchpad workspace (OBS opens there) |
+| `Super + A` / `Super + D` / `Super + R` / `Super + M` | AyuGram / Vesktop / Obsidian / music player |
+| `Ctrl + Shift + Esc` | btop |
+| `Super + N` / `Super + K` | Sidebar with notifications / all panels |
+| `Super + V` / `Super + .` | Clipboard history / emoji |
 | `Super + L` | Lock |
-| `Super + X` | Power menu |
-| `Super + Shift + E` | Quit Hyprland |
-| `Print` / `Ctrl + Print` | Screenshot of a region / the whole screen |
-| `Shift + Print` | Region screenshot opened in Satty |
-| `Alt + Shift` | Switch layout (US / RU) |
+| `Ctrl + Alt + Delete` | Session menu (log out, reboot, power off) |
+| `Print` / `Super + Shift + S` | Screenshot / region screenshot with a frozen screen |
+| `Super + Shift + Q` | Region screenshot straight to the clipboard |
+| `Super + Shift + C` / `Ctrl + Alt + R` | Color picker / screen recording |
+| `Super + Shift + B` | Toggle blur |
+| `Super + Space`, `Alt + Shift` | Switch layout (US / RU) |
 
-All bindings are in `home/desktop/hypr/config/keybinds.lua`.
+Bindings come from the Caelestia dotfiles (`~/.config/hypr/hyprland/keybinds.lua`, key names in `~/.config/hypr/variables.lua`). Your own go in `home/desktop/caelestia/hypr-user.lua`.
 
 ## Shell aliases
 
@@ -81,7 +77,8 @@ All bindings are in `home/desktop/hypr/config/keybinds.lua`.
 | `nclean` | Delete old generations (keeps 5 and anything from the last 7 days) |
 | `dt` | `cd` into the repo |
 | `nconf` / `ncode` | Open the repo in Neovim / VS Code |
-| `hconf` | Open `hyprland.lua` in Neovim |
+| `hconf` | Open `hypr-user.lua` in Neovim |
+| `blur` / `eco` | Toggle Hyprland blur / blur and shadows off plus the power-saver profile |
 | `hr` | `hyprctl reload` |
 
 If a `rebuild` breaks the system, reboot and pick the previous generation in the boot menu.
@@ -91,17 +88,8 @@ If a `rebuild` breaks the system, reboot and pick the previous generation in the
 - Timezone and locale: `system/locale.nix`. Currently Europe/Moscow, English UI, Russian formats for dates, numbers and units.
 - System packages: `system/packages.nix`. Drop whatever you don't use (Discord, Spotify, DaVinci Resolve, ...).
 - User apps: `home/apps.nix`, `home/media.nix`, `home/games.nix` (osu!, Steam Guard), `home/editors.nix` (Zed).
-- Hyprland: anything under `home/desktop/hypr/`. These files are symlinked, so `hr` picks up changes without a rebuild.
-- Personal data goes in `private/`, which is gitignored. Fish sources `private/*.fish`, Git includes `private/gitconfig`, and Noctalia reads the weather/night light location from `private/noctalia.toml`:
-
-  ```toml
-  [location]
-  address = "City"
-  latitude = 55.75
-  longitude = 37.62
-  ```
-
-  Missing files are skipped. Copy the folder by hand when moving to another machine.
+- Hyprland and Caelestia: `home/desktop/caelestia/` (`hypr-user.lua` for monitors, input and rules, `hypr-vars.lua` for apps, gaps and blur, `shell.json` for the bar). These files are symlinked, so `hr` picks up changes without a rebuild. Wallpapers go in `~/Pictures/Wallpapers`.
+- Personal data goes in `private/`, which is gitignored. Fish sources `private/*.fish` and Git includes `private/gitconfig`. Missing files are skipped. Copy the folder by hand when moving to another machine.
 - SSH server: on, key login only (no passwords, no root). Put your public key in `~/.ssh/authorized_keys` before logging in remotely, or change `services.openssh` in `system/network.nix`.
 
 To install something, add it to `system/packages.nix` (system-wide) or to a `home.packages` list under `home/` (per user). If NixOS or Home Manager has a `programs.<name>` module for it, use that instead.
@@ -158,19 +146,18 @@ flake.nix              inputs and host outputs
 hosts/<hostname>/      default.nix, meta.nix (username), hardware-configuration.nix
 system/                NixOS modules
   hardware/            GPU drivers
-  boot.nix             kernel, bootloader, ly, journal size limit (5 GB)
-  desktop.nix          Hyprland, Plasma, portals
+  boot.nix             kernel, boot log on tty12, journal size limit (5 GB)
+  desktop.nix          SDDM, Hyprland, Plasma, portals
   compat.nix           nix-ld, AppImage support
   network.nix          firewall, SSH, Avahi/UxPlay, Throne
   packages.nix         system packages
   ...                  audio, fonts, games, apps, locale, users, shell, nix
 home/                  Home Manager
   shell/               Fish, aliases, Starship, Git
-  desktop/             Hyprland (Lua), Noctalia, Nemo, GTK/Qt theme
+  desktop/             Caelestia (shell, Hyprland, foot), fastfetch, Nemo, cursor
   browsers/            LibreWolf, ungoogled-chromium
   ...                  terminals, editors, apps, media, games, cli
 pkgs/                  local packages (il2cpp-inspector-redux)
-assets/                wallpapers, ly animation
 scripts/               update.sh, test-install.sh
 private/               gitignored personal files
 ```

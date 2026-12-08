@@ -1,15 +1,7 @@
-# Hyprland: симлинки на конфиги, сессия без UWSM, polkit и скриншоты
-{ config, pkgs, ... }:
+# Hyprland: портал скриншотов, polkit-агент и скриншоты (сам конфиг — дотсы Caelestia, см. caelestia.nix)
+{ pkgs, ... }:
 
 {
-  # Ссылки прямо на файлы в репозитории (а не в /nix/store):
-  # правишь ~/nixos-config/home/desktop/hypr/ и сразу `hyprctl reload`, без пересборки.
-  # ~/.config/hypr/noctalia.lua генерирует сам Noctalia.
-  xdg.configFile."hypr/hyprland.lua".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/home/desktop/hypr/hyprland.lua";
-  xdg.configFile."hypr/config".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/home/desktop/hypr/config";
-
   # Галка «Разрешить токен восстановления» в выборе экрана включена по умолчанию:
   # OBS, Discord и т.п. не спрашивают экран заново при каждом подключении
   xdg.configFile."hypr/xdph.conf".text = ''
@@ -18,17 +10,18 @@
     }
   '';
 
-  # Для сессии «Hyprland» без UWSM: этот таргет поднимает graphical-session.target,
-  # от которого стартует Noctalia (hyprland.lua запускает таргет при старте).
-  # Под «Hyprland (UWSM)» это делает сам UWSM, таргет не используется.
-  systemd.user.targets.hyprland-session.Unit = {
-    Description = "Hyprland session (без UWSM)";
-    BindsTo = [ "graphical-session.target" ];
-    Wants = [ "graphical-session-pre.target" ];
-    After = [ "graphical-session-pre.target" ];
+  services.hyprpolkitagent.enable = true;
+  # перезапуск при сбое (в модуле Home Manager нет Restart=) и только в Hyprland: в Plasma свой polkit-агент
+  systemd.user.services.hyprpolkitagent = {
+    Unit.ConditionEnvironment = "HYPRLAND_INSTANCE_SIGNATURE";
+    Service = {
+      Restart = "on-failure";
+      RestartSec = 1;
+    };
   };
 
-  services.hyprpolkitagent.enable = true;
+  # Агент сопряжения Bluetooth: без него Caelestia не может подключить новое устройство
+  services.blueman-applet.enable = true;
 
   home.packages = with pkgs; [
     hyprshot

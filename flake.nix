@@ -1,5 +1,5 @@
 {
-  description = "NixOS: Hyprland + Noctalia Shell";
+  description = "NixOS: Hyprland + Caelestia Shell";
 
   inputs = {
     # 26.11 (Zokor) ещё не вышла: nixos-unstable; на 26.11 заменить на nixos-26.11 и release-26.11
@@ -44,6 +44,23 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Оболочка Caelestia (бар, лаунчер, уведомления, экран блокировки) и её дотсы для Hyprland, foot, starship.
+    # Обновлять только вместе: патчи в home/desktop/caelestia.nix привязаны к версии shell
+    caelestia-shell = {
+      url = "github:caelestia-dots/shell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    caelestia-dots = {
+      url = "github:caelestia-dots/caelestia";
+      flake = false;
+    };
+
+    # Экран входа SDDM с темами
+    silentSDDM = {
+      url = "github:uiriansan/SilentSDDM";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # SSH-менеджер; новая версия приходит с релизом через `nix flake update vysh`
     vysh = {
       url = "github:vyto4ka/vysh";
@@ -72,6 +89,7 @@
           modules = [
             ./hosts/${host}
             inputs.claude-desktop.nixosModules.default
+            inputs.silentSDDM.nixosModules.default
             # HM-модуль nixowos не нужен: при useGlobalPkgs оверлеи приходят отсюда
             inputs.nixowos.nixosModules.default
             { nixowos.enable = true; }

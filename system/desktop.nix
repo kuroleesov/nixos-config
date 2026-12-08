@@ -1,9 +1,16 @@
-# Рабочий стол: Hyprland (UWSM), Plasma, раскладка, портали, Thunar, печать
+# Рабочий стол: экран входа SilentSDDM, Hyprland (UWSM), Plasma, раскладка, портали, Thunar, печать
 { pkgs, user, ... }:
 
 {
+  # Экран входа SDDM с темой SilentSDDM; keyring разблокируется паролем входа
+  programs.silentSDDM = {
+    enable = true;
+    theme = "catppuccin-mocha";
+  };
+  security.pam.services.sddm.enableGnomeKeyring = true;
+
   # Hyprland через UWSM: правильно поднимает graphical-session.target,
-  # от которого стартует systemd-сервис Noctalia.
+  # от которого стартует systemd-сервис Caelestia.
   programs.hyprland = {
     enable = true;
     # 0.55.4 из stable падает в layoutMinSize; берём свежий из unstable
@@ -24,7 +31,7 @@
     options = "grp:alt_shift_toggle";
   };
 
-  # Всё, что ждут Noctalia и Hyprland
+  # Всё, что ждут Caelestia и Hyprland
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
   services.gnome.gnome-keyring.enable = true;
@@ -59,7 +66,38 @@
     };
   };
 
+  # Демон для `ydotool type` (вставка последнего из буфера по Ctrl+Shift+Alt+V в Caelestia)
+  programs.ydotool.enable = true;
+  users.users.${user}.extraGroups = [ "ydotool" ];
+
+  # Запись экрана Caelestia без pkexec (обёртка gsr-kms-server с cap_sys_admin)
+  programs.gpu-screen-recorder.enable = true;
+
+  # Тёмная тема по умолчанию, пока Caelestia не применила свою схему; без блокировки — схема её меняет
+  programs.dconf.profiles.user.databases = [
+    {
+      settings."org/gnome/desktop/interface" = {
+        color-scheme = "prefer-dark";
+        gtk-theme = "adw-gtk3-dark";
+        icon-theme = "Papirus-Dark";
+      };
+    }
+  ];
+
   environment.systemPackages = with pkgs; [
+    # для привязок и скриптов дотсов Caelestia
+    foot
+    qtengine # тема Qt (QT_QPA_PLATFORMTHEME=qtengine)
+    darkly
+    kdePackages.frameworkintegration
+    bibata-cursors
+    micro
+    pwvucontrol
+    trash-cli # trash-empty при старте Hyprland
+    xdg-user-dirs
+    swappy
+    dart-sass
+
     kitty
     wl-clipboard
     cliphist

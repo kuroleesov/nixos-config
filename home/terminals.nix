@@ -40,7 +40,7 @@
       # --- звук и уведомления ---
       enable_audio_bell = "no";
       window_alert_on_bell = "yes";
-      # Уведомление (в Noctalia), если команда шла дольше 15 с, а окно kitty было скрыто
+      # Уведомление, если команда шла дольше 15 с, а окно kitty было скрыто
       notify_on_cmd_finish = "invisible 15.0";
 
       # --- отзывчивость ---
@@ -102,7 +102,7 @@
         "launch --type=overlay --stdin-source=@screen_scrollback --stdin-add-formatting=no fzf --no-sort --no-mouse --exact -i --tac";
     };
 
-    # Цвета генерирует Noctalia (шаблон в home/desktop/noctalia/theme.nix); пока файла нет, kitty его пропускает.
+    # Цвета остались от прежней темы; нет файла — kitty его пропускает
     extraConfig = ''
       include themes/noctalia.conf
     '';

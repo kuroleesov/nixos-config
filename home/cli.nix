@@ -30,7 +30,7 @@
     };
   };
 
-  # конфиг генерирует Noctalia из шаблона, см. home/desktop/noctalia/theme.nix
+  # конфиги лежат в home/desktop/fastfetch/ (подключает home/desktop/caelestia.nix)
   programs.fastfetch.enable = true;
 
   programs.gpg.enable = true;
