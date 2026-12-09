@@ -13,30 +13,6 @@
       unstable = import inputs.nixpkgs-unstable {
         inherit (final.stdenv.hostPlatform) system;
         config.allowUnfree = true;
-        overlays = [
-          (f: p: {
-            # Сломано в nixpkgs, убрать, когда починят: новый hatchling требует tomlkit, которого нет
-            # в офлайн-наборе колёс anki, а cargo-хук теперь берёт zstd/sqlite/lzma/openssl из системы
-            anki = p.anki.overrideAttrs (old: {
-              nativeBuildInputs = old.nativeBuildInputs ++ [ f.pkg-config ];
-              buildInputs = old.buildInputs ++ [
-                f.zstd
-                f.sqlite
-                f.xz
-                f.openssl
-              ];
-              env = old.env // {
-                UV_FIND_LINKS = f.symlinkJoin {
-                  name = "uv-wheels";
-                  paths = [
-                    old.env.UV_FIND_LINKS
-                    p.anki.python.pkgs.tomlkit.dist
-                  ];
-                };
-              };
-            });
-          })
-        ];
       };
     })
     (final: prev: {
