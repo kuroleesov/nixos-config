@@ -48,6 +48,18 @@
     cava
     vscode
     vesktop
+    # Discord 1.0.x ищет модули в ~/.config/discord/module_data, а nixpkgs кладёт их в <версия>/modules →
+    # «Cannot find module 'discord_desktop_core'». Указываем модули из стора напрямую; убрать, когда починят в nixpkgs
+    (discord.override {
+      unwrappedDiscord = discord.unwrappedDiscord.overrideAttrs (old: {
+        nativeBuildInputs = old.nativeBuildInputs ++ [ jq ];
+        postInstall = (old.postInstall or "") + ''
+          bi=$out/opt/Discord/resources/build_info.json
+          jq --arg m "$out/opt/Discord/modules" '. + {disableUpdater: true, localModulesRoot: $m}' $bi > bi.tmp
+          mv bi.tmp $bi
+        '';
+      });
+    })
     fluxer-bin
     obs-studio
     easyeffects
