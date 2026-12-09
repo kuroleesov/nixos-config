@@ -20,7 +20,8 @@
 
   # Консоль (bootvine) и экран входа только на DP-2 в 2560x1440: с HDMI консоль ужимается до 1920x1080 на обоих.
   # video=…:d гасит HDMI-A-1 и для Hyprland, поэтому на время входа пользователя он включается обратно
-  boot.kernelParams = [ "video=HDMI-A-1:d" ];
+  # Зависания всей системы без логов: Patriot P300 (NVMe без DRAM) виснет в глубоком сне APST, отключаем энергосбережение NVMe и PCIe
+  boot.kernelParams = [ "video=HDMI-A-1:d" "nvme_core.default_ps_max_latency_us=0" "pcie_aspm=off" ];
   systemd.services.hdmi-for-session = {
     description = "Enable HDMI-A-1 while the user is logged in";
     # shortcut: uid 1000 зашит, при смене uid пользователя поправить
