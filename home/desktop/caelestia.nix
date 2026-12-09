@@ -102,6 +102,14 @@ let
               'const ws = view.itemAt(event.x, event.y - view.y) as Workspace;
                       if (ws && ws.wsName) {
                           Hypr.toggleSpecial(Hypr.trimWsName(ws.wsName));'
+
+          # Краш при отключении монитора (quickshell-mirror/quickshell#1596): окно обоев удаляется отложенно,
+          # и ShaderEffectSource из WallpaperImpl освобождает текстуру через уже удалённое окно (SIGSEGV
+          # в QQuickWindow::scheduleRenderJob). modelData обнуляется раньше, поэтому выгружаем обои, пока окно живо
+          substituteInPlace modules/background/Background.qml \
+            --replace-fail \
+              'active: Config.background.wallpaperEnabled' \
+              'active: !!win.modelData && Config.background.wallpaperEnabled'
         '';
       });
 
