@@ -14,6 +14,19 @@
         "move": true
       }
     },
+    "music": {
+      "spotify": {
+        "enable": false
+      },
+      "spotifast": {
+        "enable": true,
+        "match": [
+          { "class": "spotifast" }
+        ],
+        "command": ["spotifast"],
+        "move": true
+      }
+    },
     "todo": {
       "todoist": {
         "enable": false

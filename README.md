@@ -86,7 +86,7 @@ If a `rebuild` breaks the system, reboot and pick the previous generation in the
 ## Things you'll probably want to change
 
 - Timezone and locale: `system/locale.nix`. Currently Europe/Moscow, English UI, Russian formats for dates, numbers and units.
-- System packages: `system/packages.nix`. Drop whatever you don't use (Discord, Spotify, DaVinci Resolve, ...).
+- System packages: `system/packages.nix`. Drop whatever you don't use (Discord, Spotifast, DaVinci Resolve, ...).
 - User apps: `home/apps.nix`, `home/media.nix`, `home/games.nix` (osu!, Steam Guard), `home/editors.nix` (Zed).
 - Hyprland and Caelestia: `home/desktop/caelestia/` (`hypr-user.lua` for monitors, input and rules, `hypr-vars.lua` for apps, gaps and blur, `shell.json` for the bar). These files are symlinked, so `hr` picks up changes without a rebuild. Wallpapers go in `~/Pictures/Wallpapers`.
 - Personal data goes in `private/`, which is gitignored. Fish sources `private/*.fish` and Git includes `private/gitconfig`. Missing files are skipped. Copy the folder by hand when moving to another machine.

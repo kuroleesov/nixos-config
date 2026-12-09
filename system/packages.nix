@@ -63,7 +63,7 @@
     fluxer-bin
     obs-studio
     easyeffects
-    spotify
+    spotifast
     nicotine-plus
     zoom-us
     obsidian

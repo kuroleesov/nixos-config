@@ -142,6 +142,9 @@ hl.window_rule({
 -- Claude и ChatGPT тихо открываются на спецворкспейсе (Win+S)
 hl.window_rule({ match = { class = "^(com\\.anthropic\\.Claude|chatgpt)$" }, workspace = "special:special silent" })
 
+-- Spotifast на special:music (Win+M; запуск и перенос — в cli.json, toggles.music)
+hl.window_rule({ match = { class = "^spotifast$" }, workspace = "special:music" })
+
 hl.window_rule({ match = { class = "^kitty$" }, float = true, size = { 1100, 650 } })
 hl.window_rule({ match = { class = "^GStreamer$" }, float = true, move = { 1000, 196 } })
 
