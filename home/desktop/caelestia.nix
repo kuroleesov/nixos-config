@@ -176,8 +176,6 @@ in
     # Полный fastfetch по команде `ff`, мини — приветствие fish
     "fastfetch/config.jsonc".source = live "fastfetch/config.jsonc";
     "fastfetch/mini.jsonc".source = live "fastfetch/mini.jsonc";
-    "fastfetch/nixowos.txt".source = live "fastfetch/nixowos.txt";
-    "fastfetch/nixowos-small.txt".source = live "fastfetch/nixowos-small.txt";
 
     # Один путь к обоям для caelestia.service и caelestia-cli
     "environment.d/20-caelestia.conf".text = ''

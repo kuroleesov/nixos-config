@@ -1,19 +1,20 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
-    "type": "file",
-    "source": "~/.config/fastfetch/nixowos.txt",
+    "source": "nixos",
+    "type": "small",
     "padding": {
-      "top": 0,
+      "top": 1,
       "left": 1,
       "right": 3
     },
     "color": {
-      "1": "38;2;82;119;195",
-      "2": "38;2;126;186;228",
-      "3": "38;2;223;144;175",
-      "4": "38;2;45;120;158",
-      "5": "38;2;95;146;211"
+      "1": "38;2;91;206;250",
+      "2": "38;2;245;169;184",
+      "3": "38;2;255;255;255",
+      "4": "38;2;245;169;184",
+      "5": "38;2;91;206;250",
+      "6": "38;2;168;216;234"
     }
   },
   "display": {
@@ -26,76 +27,77 @@
     "break",
     {
       "type": "title",
-      "format": "{#34}╭─── {#1;36}{user-name}{#34}@{#1;35}{host-name}{#34} ──────────────────────────────────────────╮"
+      "format": "{#34}╭──────────────────────────────────────────────────────────────────────╮\u001b[23G {#1;36}{user-name}{#34}@{#1;35}{host-name}{#34} "
     },
     {
       "type": "os",
       "key": "{#34}│ {#36}  os",
-      "format": "{pretty-name}{#34}\u001b[112G│"
+      "format": "{pretty-name}{#34}\u001b[90G│"
     },
     {
       "type": "kernel",
       "key": "{#34}│ {#36}  kernel",
-      "format": "{release}{#34}\u001b[112G│"
+      "format": "{release}{#34}\u001b[90G│"
     },
     {
       "type": "uptime",
       "key": "{#34}│ {#36}  uptime",
-      "format": "{formatted}{#34}\u001b[112G│"
+      "format": "{formatted}{#34}\u001b[90G│"
     },
     {
       "type": "wm",
       "key": "{#34}│ {#36}  wm",
-      "format": "{pretty-name}{#34}\u001b[112G│"
+      "format": "{pretty-name}{#34}\u001b[90G│"
     },
     {
       "type": "shell",
       "key": "{#34}│ {#36}  shell",
-      "format": "{pretty-name} {version}{#34}\u001b[112G│"
+      "format": "{pretty-name} {version}{#34}\u001b[90G│"
     },
     {
       "type": "packages",
       "key": "{#34}│ {#36}  pkgs",
-      "format": "{all}{#34}\u001b[112G│"
+      "format": "{all}{#34}\u001b[90G│"
     },
     {
       "type": "custom",
-      "format": "{#34}├──────────────────────────────────────────────────────────────┤"
+      "format": "{#34}├──────────────────────────────────────────────────────────────────────┤"
     },
     {
       "type": "cpu",
       "key": "{#34}│ {#36}  cpu",
-      "format": "{name} ({cores-logical}) @ {freq-max}{#34}\u001b[112G│"
+      "format": "{name:-37} ({cores-logical}) @ {freq-max}{#34}\u001b[90G│"
     },
     {
       "type": "gpu",
       "key": "{#34}│ {#36}󰢮  gpu",
-      "format": "{name}{#34}\u001b[112G│"
+      "format": "{name}{#34}\u001b[90G│"
     },
     {
       "type": "command",
       "key": "{#34}│ {#36}  memory",
       "text": "awk -F'[=: ]+' 'FNR==NR{if($1==\"MemTotal\")t=$2;else if($1==\"MemAvailable\")a=$2;next} /^E:MEMORY_DEVICE_[0-9]+_TYPE=/&&!type&&$3!=\"Unknown\"&&$3!=\"\"&&$3!~/^</{type=$3} /^E:MEMORY_DEVICE_[0-9]+_CONFIGURED_SPEED_MTS=/&&!cs&&$3+0>0{cs=$3} /^E:MEMORY_DEVICE_[0-9]+_SPEED_MTS=/&&!ms&&$3+0>0{ms=$3} END{s=cs?cs:ms; printf \"%.2f GiB / %.2f GiB\", (t-a)/1048576, t/1048576; if(type&&s) printf \" (%s @ %s MT/s)\", type, s; else if(s) printf \" (%s MT/s)\", s; else if(type) printf \" (%s)\", type; print \"\"}' /proc/meminfo $([ -r /run/udev/data/+dmi:id ] && echo /run/udev/data/+dmi:id)",
-      "format": "{result}{#34}\u001b[112G│"
+      "format": "{result}{#34}\u001b[90G│"
     },
     {
       "type": "display",
       "key": "{#34}│ {#36}󰍹  display",
-      "format": "{width}x{height}{?refresh-rate} @ {refresh-rate} Hz{?}{?name} ({name}){?}{#34}\u001b[112G│"
+      "format": "{width}x{height}{?refresh-rate} @ {refresh-rate} Hz{?}{?name} ({name}){?}{#34}\u001b[90G│"
     },
     {
       "type": "battery",
       "key": "{#34}│ {#36}󰁹  battery",
-      "format": "{capacity} ({status}){#34}\u001b[112G│"
+      "format": "{capacity} ({status}){#34}\u001b[90G│"
     },
     {
       "type": "custom",
-      "format": "{#34}╰──────────────────────────────────────────────────────────────╯"
+      "format": "{#34}╰──────────────────────────────────────────────────────────────────────╯"
     },
     {
       "type": "colors",
       "paddingLeft": 2,
-      "symbol": "circle"
+      "symbol": "circle",
+      "format": ""
     },
     "break"
   ]
