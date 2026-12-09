@@ -139,6 +139,9 @@ hl.window_rule({
     center    = true,
 })
 
+-- Claude и ChatGPT тихо открываются на спецворкспейсе (Win+S)
+hl.window_rule({ match = { class = "^(com\\.anthropic\\.Claude|chatgpt)$" }, workspace = "special:special silent" })
+
 hl.window_rule({ match = { class = "^kitty$" }, float = true, size = { 1100, 650 } })
 hl.window_rule({ match = { class = "^GStreamer$" }, float = true, move = { 1000, 196 } })
 
