@@ -42,6 +42,7 @@
 
     # приложения
     chatgpt
+    codex # в PATH для /astra-review (делегация ревью в ChatGPT)
     figma-linux
     mpv
     feishin
