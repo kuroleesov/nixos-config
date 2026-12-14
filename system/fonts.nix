@@ -9,8 +9,7 @@
       nerd-fonts.fira-code
       nerd-fonts.caskaydia-cove # моно Caelestia
       rubik # интерфейс Caelestia
-      # Google Sans Flex не ставим: Caelestia грузит свою версию из assets, а две разные версии одного
-      # семейства Qt путает (шейпит по одной, рисует другой), и «1» в часах бара рисовалась как «#»
+      # Caelestia загружает свой Google Sans Flex. Вторая копия шрифта ломает цифры в часах Qt.
       inter
       material-symbols
       noto-fonts

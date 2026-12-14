@@ -1,6 +1,5 @@
 -- Переменные caelestia-dots (полный список: ~/.config/hypr/variables.lua). Правка применяется через `hr`
 return {
-    terminal              = "foot",
     browser               = "librewolf",
     editor                = "zeditor",
     fileExplorer          = "nemo",
@@ -11,11 +10,7 @@ return {
     windowGapsOut         = 4,
     singleWindowGapsOut   = 4,
     windowRounding        = 8,
-    blurSize              = 8,
     blurPasses            = 3,
-    blurPopups            = true,
-    blurInputMethods      = true,
-    blurXray              = false,
     shadowRange           = 8,
     shadowRenderPower     = 2,
 }

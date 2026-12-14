@@ -1,4 +1,4 @@
-# Nix: настройки, overlay'и (unstable, свои пакеты), nh
+# Nix, локальные пакеты и nh
 { inputs, user, ... }:
 
 {
@@ -7,15 +7,8 @@
   nixpkgs.config.permittedInsecurePackages = [ "electron-42.11.18" ];
   environment.variables.NIXPKGS_ALLOW_UNFREE = "1";
 
-  # pkgs.unstable.<пакет> — свежие версии из nixos-unstable.
   nixpkgs.overlays = [
-    (final: prev: {
-      unstable = import inputs.nixpkgs-unstable {
-        inherit (final.stdenv.hostPlatform) system;
-        config.allowUnfree = true;
-      };
-    })
-    (final: prev: {
+    (final: _: {
       il2cpp-inspector-redux = final.callPackage ../pkgs/il2cpp-inspector-redux { };
     })
   ];

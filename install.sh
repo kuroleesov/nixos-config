@@ -114,7 +114,7 @@ summary() {
 }
 
 # "0000:01:00.0" -> "PCI:1:0:0" (hex -> decimal)
-# shortcut: домен PCI игнорируется, нужен только для редких многодоменных систем
+# Поддерживаются системы с одним доменом PCI.
 busid() {
   local a="${1#*:}" # bb:dd.f
   local b="${a%%:*}" rest="${a#*:}"
@@ -132,7 +132,7 @@ gen_default() {
     esac
     if [ "$v" != nvidia ] && [ -z "$other" ]; then other="$v"; otherbus="${rest#*:}"; fi
   done
-  # shortcut: порог Turing по device id (>= 0x1e00), редкие исключения не учтены; пересмотреть при новых архитектурах
+  # Порог Turing определяется приблизительно по PCI device ID.
   local turing=0
   if [ -n "$nvaddr" ] && [ $((nvdev)) -ge $((0x1e00)) ]; then turing=1; fi
   # ноутбук с NVIDIA и встроенной: PRIME offload, подключаем обе. На ПК — только одну, дискретную
@@ -146,7 +146,7 @@ gen_default() {
   fi
 
   echo "# $HOST: создано install.sh — $(summary)"
-  echo "{ config, lib, ... }:"
+  echo "{ config, ... }:"
   echo "{"
   echo "  imports = ["
   echo "    ./hardware-configuration.nix"

@@ -49,7 +49,7 @@
       # Часть правил взята из https://git.symlinx.net/daccfiles/tree/.config/browser_stuff/
       # и https://github.com/mbnuqw/sidebery#how-to-hide-native-tabs
       userChrome = ''
-        /* Fix bookmarks tab color after Nova redesign */
+        /* Прозрачная панель закладок при скрытых вкладках */
         :root[customtitlebar] #navigator-toolbox[tabs-hidden] > #PersonalToolbar {
           background-color: transparent !important;
           color: inherit !important;
@@ -75,8 +75,7 @@
           ) !important;
         }
 
-        /* Sidebery (messy) */
-        /* Hide sidebar-panel-header (sidebar.revamp: true) */
+        /* Скрываем заголовок боковой панели Sidebery */
         #sidebar-panel-header {
           display: none !important;
         }
@@ -113,7 +112,6 @@
           }
         }
 
-        /* Global corner radius (Maybe some day I will put 0px here) */
         * { border-radius: 4px !important; }
 
         /* Hide close firefox button (not tab) */
@@ -144,21 +142,7 @@
         pywalfox
         clearurls
         sidebery
-
       ];
-
-      # Настройки дополнений, которые задаются вручную (не заданные = по умолчанию):
-      # - Vimium: IgnoreKeyboardLayout = true; NewTabDestination = browserNewTabPage
-      # - uBlock Origin: облачное хранилище, свой accent color, блокировка удалённых шрифтов
-      #   и отключение JavaScript включены; из списков фильтров включено всё,
-      #   кроме Experimental и региональных
-      # - Pywalfox: Fetch colors on startup = true; Use DuckDuckGo theme = true
-      # - Dark Reader: Enable by default = false; Detect dark theme = false
-      # - Sidebery: Custom CSS
-      #     #root.root {--toolbar-bg: var(--lwt-accent-color);}
-      #     #root.root {--general-border-radius: 4px;}
-
-      # Закладки синхронизируются через аккаунт Firefox
 
       settings = {
         "intl.locale.requested" = "ru,en-US"; # запасной (второй) язык, если перевод на первом неполный
@@ -198,15 +182,10 @@
         "privacy.resistFingerprinting.letterboxing" = false; # без рамок вокруг страницы; размер окна сайтам теперь виден
         "privacy.sanitize.sanitizeOnShutdown" = false;
 
-        # Trusted Recursive Resolver (DNS over HTTPS)
-        # 0 - по умолчанию, 2 - пробовать DoH, при сбое системный DNS
-        # 3 - только DoH, без запасного варианта
-        # 5 - DoH выключен, системный DNS
-        "network.trr.mode" = 5;
+        "network.trr.mode" = 5; # отключить DNS over HTTPS и использовать системный DNS
 
         "identity.fxaccounts.enabled" = true;
         "services.sync.declinedEngines" = "addons,prefs,addresses,creditcards,passwords"; # синхронизировать только закладки, открытые вкладки и историю
-
       };
 
       search = {

@@ -2,13 +2,11 @@
   description = "NixOS: Hyprland + Caelestia Shell";
 
   inputs = {
-    # 26.11 (Zokor) ещё не вышла: nixos-unstable; на 26.11 заменить на nixos-26.11 и release-26.11
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-unstable.follows = "nixpkgs";
 
     cowabunga-lite = {
       url = "github:staaoposten/CowabungaLitePy/7e95e589fab417663cf9c18895c86164e6bc6364";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     home-manager = {
@@ -18,7 +16,7 @@
 
     claude-desktop = {
       url = "github:csoftware-arigpt/nixos-claude";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # Готовая база для nix-locate и `, <команда>` (comma)
@@ -40,7 +38,7 @@
 
     osu-lazer = {
       url = "github:repinek/osu-lazer-flake";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # NixOwOS: uwu-логотипы и имя дистрибутива (os-release, fastfetch, hyfetch)
@@ -74,7 +72,7 @@
   };
 
   outputs =
-    { self, nixpkgs, ... }@inputs:
+    { nixpkgs, ... }@inputs:
     let
       system = "x86_64-linux";
       lib = nixpkgs.lib;

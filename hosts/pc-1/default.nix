@@ -24,7 +24,7 @@
   boot.kernelParams = [ "video=HDMI-A-1:d" "nvme_core.default_ps_max_latency_us=0" "pcie_aspm=off" ];
   systemd.services.hdmi-for-session = {
     description = "Enable HDMI-A-1 while the user is logged in";
-    # shortcut: uid 1000 зашит, при смене uid пользователя поправить
+    # Сервис привязан к systemd-сессии пользователя с UID 1000.
     wantedBy = [ "user@1000.service" ];
     partOf = [ "user@1000.service" ];
     before = [ "user@1000.service" ];
@@ -52,7 +52,7 @@
     };
     script = "${config.hardware.nvidia.package.bin}/bin/nvidia-smi --lock-gpu-clocks=1000,3000";
   };
-  # shortcut: не проверял, сбрасывает ли сон блокировку частот; переприменяем после пробуждения на всякий случай
+  # Восстанавливаем ограничение частоты после сна.
   powerManagement.resumeCommands = "systemctl restart --no-block gpu-min-clock.service";
 
   # Dual-boot с Windows 11: она держит аппаратные часы (RTC) в местном времени, Linux тоже

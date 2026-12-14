@@ -122,12 +122,17 @@ hl.window_rule({
 })
 
 -- Игры: osu! без tearing-задержек, непрозрачный и без засыпания экрана (игры Steam это получают от caelestia)
-hl.window_rule({ match = { class = "osu!" }, immediate = true, opaque = true, idle_inhibit = "always" })
+hl.window_rule({
+    match = { class = "osu!" },
+    workspace = "3 silent",
+    immediate = true,
+    opaque = true,
+    idle_inhibit = "always",
+})
 
--- Свои места для программ
+-- Обычные воркспейсы приложений
 hl.window_rule({ match = { class = "librewolf" }, workspace = "1 silent" })
 hl.window_rule({ match = { class = "org.telegram.desktop" }, workspace = "2 silent" })
-hl.window_rule({ match = { class = "osu!" }, workspace = "3 silent" })
 hl.window_rule({ match = { class = "^(code|codium)$" }, workspace = "3 silent" })
 hl.window_rule({ match = { class = "dev.zed.Zed" }, workspace = "3 silent" })
 

@@ -1,4 +1,4 @@
-# CLI-утилиты: beets, fastfetch, gpg, scrcpy, il2cpp-inspector-redux
+# CLI-утилиты: beets, gpg, scrcpy, il2cpp-inspector-redux
 { pkgs, ... }:
 {
   programs.beets = {
@@ -22,16 +22,12 @@
       };
 
       paths = {
-        # пример: goreshit/2015 - tomboyish love for soda pop and apple sweets digipak/01 - ima, ai ni yukimasu
         default = "$albumartist/$year - $album%aunique{}/$track - $title";
         singleton = "$artist/$year - $title/$track - $title"; # для одиночных треков
         comp = "Compilations/$year - $album%aunique{}/$track - $artist - $title";
       };
     };
   };
-
-  # конфиги лежат в home/desktop/fastfetch/ (подключает home/desktop/caelestia.nix)
-  programs.fastfetch.enable = true;
 
   programs.gpg.enable = true;
 

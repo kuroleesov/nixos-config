@@ -129,9 +129,6 @@
         "dragThreshold": 120,
         "showOnHover": false
     },
-    "paths": {
-        "wallpaperDir": "~/Pictures/Wallpapers"
-    },
     "sidebar": {
         "dragThreshold": 140,
         "minHoverThreshold": 600,

@@ -3,7 +3,7 @@
   programs.fish = {
     enable = true;
 
-    # zsh из-за EDITOR=nvim работал в vi-режиме: Esc — командный режим
+    # Esc переключает Fish в командный режим.
     interactiveShellInit = ''
       set -g fish_key_bindings fish_vi_key_bindings
 

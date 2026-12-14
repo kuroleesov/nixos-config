@@ -1,5 +1,5 @@
 # Редактор Zed: расширения, темы, LSP и настройки интерфейса
-{ pkgs, ... }:
+{ osConfig, ... }:
 {
   programs.zed-editor = {
     enable = true;
@@ -93,7 +93,7 @@
         # Заглушки Hyprland API для lua-language-server
         lua-language-server.settings.Lua = {
           workspace.library = [
-            "${pkgs.unstable.hyprland}/share/hypr/stubs"
+            "${osConfig.programs.hyprland.package}/share/hypr/stubs"
           ];
           diagnostics.global = [ "hl" ];
         };

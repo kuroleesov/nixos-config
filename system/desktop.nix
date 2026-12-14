@@ -1,4 +1,4 @@
-# Рабочий стол: экран входа SilentSDDM, Hyprland (UWSM), Plasma, раскладка, портали, Thunar, печать
+# Рабочий стол: SilentSDDM, Hyprland (UWSM), Plasma, раскладка, порталы, печать
 { pkgs, user, ... }:
 
 {
@@ -13,17 +13,12 @@
   # от которого стартует systemd-сервис Caelestia.
   programs.hyprland = {
     enable = true;
-    # 0.55.4 из stable падает в layoutMinSize; берём свежий из unstable
-    package = pkgs.unstable.hyprland;
-    portalPackage = pkgs.unstable.xdg-desktop-portal-hyprland;
     withUWSM = true;
-    xwayland.enable = true;
   };
 
   services.displayManager.defaultSession = "hyprland-uwsm";
 
   # KDE Plasma оставлен запасной сессией (выбирается на экране входа).
-  # Когда освоишься в Hyprland — можно удалить эту строку.
   services.desktopManager.plasma6.enable = true;
 
   services.xserver.xkb = {
@@ -98,30 +93,19 @@
     swappy
     dart-sass
 
-    kitty
     wl-clipboard
     cliphist
     playerctl
     brightnessctl
-    pavucontrol
     networkmanagerapplet
     adw-gtk3
     papirus-icon-theme
-    kdePackages.qt6ct
     hyprpicker
     grim
     slurp
   ];
 
-  # Thunar: файловый менеджер
-  programs.thunar.enable = true;
-  programs.thunar.plugins = with pkgs; [
-    thunar-archive-plugin
-    thunar-volman
-  ];
-  programs.xfconf.enable = true; # Thunar сохраняет настройки
-  services.gvfs.enable = true; # корзина, флешки, сеть в Thunar
-  services.tumbler.enable = true; # превью картинок в Thunar
+  services.gvfs.enable = true; # корзина, флешки и сетевые папки в Nemo
 
   services.printing.enable = true;
 

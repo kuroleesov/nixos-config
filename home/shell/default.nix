@@ -12,13 +12,11 @@
 
   home.packages = with pkgs; [
     fd
-    btop
     dust
     duf
     tealdeer
     yazi
-    wget
-    unstable.fetch
+    inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.fetch
     trashy # корзина в терминале: rmt, rml, rmr, rme (aliases.nix); модуля Home Manager нет
     libnotify
     nixd # Nix LSP
@@ -40,8 +38,7 @@
 
         echo "upd: со свежим nixpkgs не собралось, обновляю всё, кроме nixpkgs и Caelestia" >&2
         cp "$backup" flake.lock
-        # входы с follows (nixpkgs-unstable) в root.inputs — массивы, их пропускаем;
-        # caelestia-* тоже: патчи в home/desktop/caelestia.nix привязаны к её версии и могут не наложиться
+        # Патчи в home/desktop/caelestia.nix привязаны к версии Caelestia.
         mapfile -t inputs < <(nix flake metadata --json . | jq -r '
           .locks.nodes.root.inputs | to_entries[]
           | select((.value | type) == "string" and .key != "nixpkgs" and (.key | startswith("caelestia") | not)) | .key')

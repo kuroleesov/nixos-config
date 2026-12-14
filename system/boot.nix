@@ -2,8 +2,7 @@
 { pkgs, ... }:
 
 {
-  # ядро 7.x из unstable: там NVIDIA 595.104 собирается под 7.2
-  boot.kernelPackages = pkgs.unstable.linuxPackages_latest;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # Дерево systemd-юнитов на tty12 при загрузке и выключении; отдаёт консоль экрану входа
   services.bootvine.enable = true;

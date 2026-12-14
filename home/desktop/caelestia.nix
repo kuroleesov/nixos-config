@@ -15,8 +15,6 @@ let
 
   # Вместо изолированного fonts.conf из трёх шрифтов вшиваем системный /etc/fonts/fonts.conf,
   # иначе программы из лаунчера Caelestia не видят остальные шрифты и эмодзи.
-  # Патч QML привязан к закреплённой версии caelestia-shell. Патчи бара под special:* с id=null
-  # убраны: upstream 40bb89f (Hyprland 0.57) сам различает воркспейсы по адресу
   caelestiaShellFixed =
     (inputs.caelestia-shell.packages.${system}.with-cli.override {
       makeFontsConf = _: "/etc/fonts/fonts.conf";
@@ -107,16 +105,11 @@ in
 
   # Конфиги, которые Caelestia и программы перезаписывают сами: кладутся один раз, если их ещё нет
   home.activation.seedCaelestia = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    mkdir -p "$HOME/.config/btop" "$HOME/.config/Thunar" "$HOME/.config/hypr/scheme" \
+    mkdir -p "$HOME/.config/btop" "$HOME/.config/hypr/scheme" \
       "$HOME/.local/state/caelestia" "${wallpapers}"
 
     if [ ! -e "$HOME/.config/btop/btop.conf" ]; then
       install -m 0644 "${caelestiaDots}/btop/btop.conf" "$HOME/.config/btop/btop.conf"
     fi
-
-    for f in "${caelestiaDots}/thunar/"*; do
-      base="$(basename "$f")"
-      [ -e "$HOME/.config/Thunar/$base" ] || install -m 0644 "$f" "$HOME/.config/Thunar/$base"
-    done
   '';
 }

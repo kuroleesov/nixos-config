@@ -28,7 +28,7 @@ in
   imports = [ inputs.vysh.homeModules.default ];
 
   home.packages = [
-    pkgs.unstable.libreoffice-qt-stable
+    pkgs.libreoffice-qt-stable
     pkgs.kdePackages.filelight
     pkgs.gnome-disk-utility
     pkgs.qbittorrent

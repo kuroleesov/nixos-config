@@ -6,7 +6,7 @@
   ...
 }:
 let
-  thcrapProton = pkgs.unstable.thcrap-steam-proton-wrapper.overrideAttrs (old: {
+  thcrapProton = pkgs.thcrap-steam-proton-wrapper.overrideAttrs (old: {
     postPatch = (old.postPatch or "") + ''
       substituteInPlace thcrap_proton \
         --replace-fail "run '\$THPRAC_FOLDER/thprac.exe'" "run '\$THPRAC_FOLDER/thprac.exe' --attach"
@@ -80,7 +80,6 @@ in
         KeyOverlay = true;
         GameplayLeaderboard = false;
         AutoCursorSize = true;
-        # Скорость прокрутки в mania: 26.5
 
         # Графика
         UIScale = 0.95;
@@ -90,7 +89,6 @@ in
         ShowOnlineExplicitContent = true;
         NotifyOnFriendPresenceChange = true;
 
-        # Нет в настройках игры
         # Выбор песни
         BeatmapDetailTab = "Local";
 
