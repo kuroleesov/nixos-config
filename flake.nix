@@ -6,6 +6,11 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-unstable.follows = "nixpkgs";
 
+    cowabunga-lite = {
+      url = "github:staaoposten/CowabungaLitePy/7e95e589fab417663cf9c18895c86164e6bc6364";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -1,9 +1,11 @@
 # Системные пакеты: доступны всем пользователям и root. Программы с настройками — в home/ (programs.<имя>)
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 {
   # v2rayN иначе хранит ядра и настройки рядом с бинарником в /nix/store (read-only)
   environment.sessionVariables.V2RAYN_LOCAL_APPLICATION_DATA_V2 = "1";
+
+  services.usbmuxd.enable = true;
 
   environment.systemPackages = with pkgs; [
     # консольные утилиты
@@ -42,7 +44,9 @@
 
     # приложения
     chatgpt
-    codex # в PATH для /astra-review (делегация ревью в ChatGPT)
+    antigravity-hub # приложение Antigravity (менеджер агентов), не IDE
+    unstable.codex # в PATH для /astra-review (делегация ревью в ChatGPT)
+    inputs.cowabunga-lite.packages.${pkgs.stdenv.hostPlatform.system}.default
     figma-linux
     mpv
     feishin

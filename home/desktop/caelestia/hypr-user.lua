@@ -77,15 +77,16 @@ hl.bind("SUPER + SHIFT + B", function()
     )
 end)
 
--- AyuGram на своём спецворкспейсе по Win+A: тихо, плавающий, фиксированного размера и места, без блюра
+-- AyuGram на своём спецворкспейсе по Win+A: тихо, плавающий, фиксированного размера и места, без блюра, скрыт на демках
 hl.window_rule({
-    match     = { class = "^(com|org)\\.ayugram\\.desktop$|[Aa]yu[Gg]ram" },
-    workspace = "special:ayugram silent",
-    float     = true,
-    size      = { 450, 1000 },
-    move      = { 1000, 196 },
-    no_blur   = true,
-    opaque    = true,
+    match           = { class = "^(com|org)\\.ayugram\\.desktop$|[Aa]yu[Gg]ram" },
+    workspace       = "special:ayugram silent",
+    float           = true,
+    size            = { 450, 1000 },
+    move            = { 1000, 196 },
+    no_blur         = true,
+    opaque          = true,
+    no_screen_share = true,
 })
 hl.bind("SUPER + A", function()
     local active_ws = hl.get_active_special_workspace()
