@@ -3,6 +3,8 @@
 
 My NixOS configuration uses Hyprland with Caelestia, Fish, and Home Manager.
 
+![Hyprland desktop with the Caelestia bar and Fastfetch in foot](docs/screenshots/desktop.png)
+
 ## Day-to-day use
 
 | To do this | Run this |
