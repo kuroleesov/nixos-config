@@ -21,11 +21,14 @@
     libnotify
     nixd # Nix LSP
 
-    # upd: обновить flake.lock + пересобрать; если со свежим nixpkgs не собирается
-    # (сломанный коммит в unstable), повторить, обновив всё, кроме nixpkgs
+    # upd обновляет flake.lock и применяет конфигурацию. При сбое повторяет с прежними nixpkgs и Caelestia.
     (writeShellApplication {
       name = "upd";
-      runtimeInputs = [ jq ];
+      runtimeInputs = [
+        diffutils
+        git
+        jq
+      ];
       text = ''
         cd ~/nixos-config
         backup=$(mktemp)
@@ -34,16 +37,22 @@
         trap 'cp "$backup" flake.lock; exit 130' INT TERM
         cp flake.lock "$backup"
 
-        if nh os switch --update; then exit 0; fi
+        if ! nh os switch --update; then
+          echo "upd: со свежим nixpkgs не собралось, обновляю всё, кроме nixpkgs и Caelestia" >&2
+          cp "$backup" flake.lock
+          # Патчи в home/desktop/caelestia.nix привязаны к версии Caelestia.
+          mapfile -t inputs < <(nix flake metadata --json . | jq -r '
+            .locks.nodes.root.inputs | to_entries[]
+            | select((.value | type) == "string" and .key != "nixpkgs" and (.key | startswith("caelestia") | not)) | .key')
+          nix flake update "''${inputs[@]}"
+          nh os switch
+        fi
 
-        echo "upd: со свежим nixpkgs не собралось, обновляю всё, кроме nixpkgs и Caelestia" >&2
-        cp "$backup" flake.lock
-        # Патчи в home/desktop/caelestia.nix привязаны к версии Caelestia.
-        mapfile -t inputs < <(nix flake metadata --json . | jq -r '
-          .locks.nodes.root.inputs | to_entries[]
-          | select((.value | type) == "string" and .key != "nixpkgs" and (.key | startswith("caelestia") | not)) | .key')
-        nix flake update "''${inputs[@]}"
-        nh os switch
+        # Конфигурация уже применена, при прерывании коммита оставляем новый lock-файл.
+        trap - INT TERM
+        if ! cmp -s "$backup" flake.lock && ! git diff --quiet HEAD -- flake.lock; then
+          git commit --only -m 'chore:update flakes' -- flake.lock
+        fi
       '';
     })
   ];

@@ -1,8 +1,11 @@
 # LibreWolf: профиль, расширения, userChrome/userContent и поисковые движки
 { pkgs, inputs, ... }:
+let
+  profileName = "pc-1"; # Имя существующего профиля и его каталога
+in
 {
   # Отключение штатных горячих клавиш (в модуле firefox home-manager такой опции нет)
-  home.file.".librewolf/pc-1/customKeys.json" = {
+  home.file.".librewolf/${profileName}/customKeys.json" = {
     force = true;
     text = builtins.toJSON {
       key_search = { };
@@ -41,9 +44,9 @@
       "ru"
     ];
 
-    profiles."pc-1" = {
+    profiles.${profileName} = {
       id = 0;
-      name = "pc-1";
+      name = profileName;
       isDefault = true;
 
       # Часть правил взята из https://git.symlinx.net/daccfiles/tree/.config/browser_stuff/

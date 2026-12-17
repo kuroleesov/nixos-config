@@ -36,11 +36,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    osu-lazer = {
-      url = "github:repinek/osu-lazer-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # NixOwOS: uwu-логотипы и имя дистрибутива (os-release, fastfetch, hyfetch)
     nixowos = {
       url = "github:yunfachi/nixowos";

@@ -9,14 +9,17 @@
 # Подключается в nemo-with-extensions (home/desktop/nemo.nix).
 { pkgs }:
 let
-  binPath = pkgs.lib.makeBinPath (with pkgs; [
-    coreutils
-    findutils
-    gnused
-    gawk
-    desktop-file-utils
-    libnotify
-  ]);
+  binPath = pkgs.lib.makeBinPath (
+    with pkgs;
+    [
+      coreutils
+      findutils
+      gnused
+      gawk
+      desktop-file-utils
+      libnotify
+    ]
+  );
 
   # Общая часть обоих скриптов: пути и вычисление имени ярлыка по образу.
   common = ''

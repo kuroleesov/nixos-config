@@ -1,18 +1,61 @@
 # NixOS Configuration
 >**Warning** These dotfiles were mostly vibecoded, so be careful.
 
-My NixOS flake: Hyprland with the Caelestia shell, Fish, Home Manager. It's built for my own machines, so read through it before running it on yours.
+My NixOS configuration uses Hyprland with Caelestia, Fish, and Home Manager.
 
-The guide assumes NixOS is already installed and working. It replaces system packages and settings, so back up anything you care about first.
+## Day-to-day use
 
-## Requirements
+| To do this | Run this |
+|---|---|
+| Open the repo | `dt` |
+| Apply edits using the versions in `flake.lock` | `rebuild` |
+| Try the config without adding a boot entry | `rbt` |
+| Apply the config at the next boot | `rbb` |
+| Update dependencies, apply them, and commit the lockfile | `upd` |
+| Compare the last two system generations | `ndiff` |
+| Reload Hyprland after editing its Lua files | `hr` |
+
+Use `rebuild` for routine settings and package-list edits. `upd` also refreshes the flake inputs. If the upgrade fails, it retries with the previous nixpkgs and Caelestia revisions. Ctrl+C during the upgrade restores the previous lockfile. After a successful switch, `upd` commits any new `flake.lock` changes as `chore:update flakes`.
+
+To see which derivations Nix would build and which paths it would fetch, run this from the repo. Substitute your host name for `pc-1` if needed.
+
+```bash
+nix build --dry-run --no-update-lock-file .#nixosConfigurations.pc-1.config.system.build.toplevel
+```
+
+If an applied change causes problems, pick the previous NixOS generation from the boot menu.
+
+## Where to make changes
+
+| Setting | File |
+|---|---|
+| System-wide packages | [system/packages.nix](system/packages.nix) |
+| User apps, media, games, and Zed | [home/apps.nix](home/apps.nix), [home/media.nix](home/media.nix), [home/games.nix](home/games.nix), [home/editors.nix](home/editors.nix) |
+| Host settings and username | `hosts/<hostname>/default.nix` and `hosts/<hostname>/meta.nix` |
+| Monitors, input, window rules, and custom shortcuts | [hypr-user.lua](home/desktop/caelestia/hypr-user.lua) |
+| Default apps, gaps, cursor, and blur | [hypr-vars.lua](home/desktop/caelestia/hypr-vars.lua) |
+| Caelestia bar, panels, and app toggles | [shell.json](home/desktop/caelestia/shell.json) and [cli.json](home/desktop/caelestia/cli.json) |
+| Timezone and locale | [system/locale.nix](system/locale.nix) |
+| SSH and firewall | [system/network.nix](system/network.nix) |
+
+Use a `programs.<name>` option when the app has a module you want to configure. For a plain package, use `environment.systemPackages` for everyone or `home.packages` for your user.
+
+Put wallpapers in `~/Pictures/Wallpapers`. Caelestia reads its JSON files through symlinks in `~/.config/caelestia/`.
+
+Put personal settings in the Git-ignored `private/` directory. Fish loads `private/*.fish` and Git includes `private/gitconfig` when present. Copy this directory by hand when moving to another machine.
+
+## Installation
+
+The installer assumes NixOS is already working. Review the config and back up your files before applying it to another machine.
+
+### Requirements
 
 - An x86_64 machine running NixOS.
 - 8 GB of RAM or more.
 - Around 100 GB of free disk space. The package set includes Steam and DaVinci Resolve.
 - The first build can download several gigabytes and compile packages locally. Build time depends on the machine and which packages are cached.
 
-## Installation
+### Run the installer
 
 ```bash
 nix-shell -p git
@@ -68,35 +111,15 @@ The login screen is SDDM (SilentSDDM theme), and the default session is Hyprland
 
 Bindings come from the Caelestia dotfiles (`~/.config/hypr/hyprland/keybinds.lua`, key names in `~/.config/hypr/variables.lua`). Your own go in `home/desktop/caelestia/hypr-user.lua`.
 
-## Shell commands
+## More shell commands
 
 | Command | Action |
 |---|---|
-| `rebuild` | Build and apply with `nh os switch` |
-| `rbt` | Apply without adding a boot entry using `nh os test` |
-| `rbb` | Build and make the configuration active on the next boot with `nh os boot` |
-| `upd` | Update `flake.lock`, then apply (`nh os switch --update`); on failure, retry with nixpkgs and Caelestia held at their previous revisions. Ctrl+C restores the old `flake.lock` |
-| `ndiff` | Package diff between the last two generations |
 | `nclean` | Delete old generations (keeps 5 and anything from the last 7 days) |
-| `dt` | `cd` into the repo |
-| `nconf` / `ncode` | Open the repo in Neovim / VS Code |
-| `hconf` | Open `hypr-user.lua` in Neovim |
+| `nconf` / `ncode` | Open the repo in `$EDITOR` / VS Code |
+| `hconf` | Open `hypr-user.lua` in `$EDITOR` |
+| `nfmt` | Run the flake's Nix formatter |
 | `blur` / `eco` | Fish functions to toggle Hyprland blur or disable blur and shadows and select the power-saver profile. `eco off` reloads the config and selects the balanced profile. |
-| `hr` | `hyprctl reload` |
-
-If a `rebuild` breaks the system, reboot and pick the previous generation in the boot menu.
-
-## Things you'll probably want to change
-
-- Timezone and locale: `system/locale.nix`. Currently Europe/Moscow, English UI, Russian formats for dates, numbers and units.
-- System packages: `system/packages.nix`. Drop whatever you don't use (Discord, Spotifast, DaVinci Resolve, ...).
-- User apps: `home/apps.nix`, `home/media.nix`, `home/games.nix` (osu!, Steam Guard), `home/editors.nix` (Zed).
-- Edit `home/desktop/caelestia/hypr-user.lua` for monitors, input, rules and custom binds, or `hypr-vars.lua` for apps, gaps and blur. Run `hr` to reload Hyprland after editing either file.
-- Caelestia reads its bar and panel settings from `home/desktop/caelestia/shell.json` and its app toggles from `cli.json`. Both files are symlinked into `~/.config/caelestia/`. Wallpapers go in `~/Pictures/Wallpapers`.
-- Personal data goes in `private/`, which is gitignored. Fish sources `private/*.fish` and Git includes `private/gitconfig`. Missing files are skipped. Copy the folder by hand when moving to another machine.
-- SSH server: on, key login only (no passwords, no root). Put your public key in `~/.ssh/authorized_keys` before logging in remotely, or change `services.openssh` in `system/network.nix`.
-
-To install something, add it to `system/packages.nix` (system-wide) or to a `home.packages` list under `home/` (per user). If NixOS or Home Manager has a `programs.<name>` module for it, use that instead.
 
 ## Troubleshooting
 
@@ -107,6 +130,8 @@ To install something, add it to `system/packages.nix` (system-wide) or to a `hom
 `некорректное имя хоста` means the hostname must start with a lowercase letter or digit and contain only lowercase letters, digits and hyphens.
 
 The install got interrupted: run `./install.sh` again. It reuses the existing `hosts/<hostname>/`.
+
+SSH login requires a public key in `~/.ssh/authorized_keys` for your user. The server disables password and root logins.
 
 Black screen after reboot: usually NVIDIA. Boot the previous generation, or log into Plasma.
 
@@ -155,7 +180,7 @@ system/                NixOS modules
   boot.nix             kernel, boot log on tty12, journal size limit (5 GB)
   desktop.nix          SDDM, Hyprland, Plasma, portals
   compat.nix           nix-ld, AppImage support
-  network.nix          firewall, SSH, Avahi/UxPlay, Throne
+  network.nix          firewall, SSH, Avahi/UxPlay, Throne, Keqdroid
   packages.nix         system packages
   ...                  audio, fonts, games, apps, locale, users, shell, nix
 home/                  Home Manager

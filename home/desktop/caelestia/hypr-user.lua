@@ -1,6 +1,6 @@
 -- Настройки поверх caelestia-dots: грузятся последними и перекрывают их. Правка применяется через `hr`
 
--- Ввод: us/ru по Alt+Shift и Win+Space, мышь без ускорения (1:1 для osu!)
+-- Ввод: us/ru по Alt+Shift и Win+Space, мышь без ускорения
 hl.config({
     input = {
         kb_layout      = "us,ru",
@@ -13,7 +13,7 @@ hl.config({
         sensitivity    = 0,
     },
     general = {
-        allow_tearing = true, -- для правила immediate (osu!, игры Steam)
+        allow_tearing = true, -- для правила immediate в играх Steam
     },
     misc = {
         vrr = 0,
@@ -119,15 +119,6 @@ end)
 hl.window_rule({
     match     = { class = "^(md\\.obsidian\\.)?[Oo]bsidian$" },
     workspace = "special:todo",
-})
-
--- Игры: osu! без tearing-задержек, непрозрачный и без засыпания экрана (игры Steam это получают от caelestia)
-hl.window_rule({
-    match = { class = "osu!" },
-    workspace = "3 silent",
-    immediate = true,
-    opaque = true,
-    idle_inhibit = "always",
 })
 
 -- Обычные воркспейсы приложений
