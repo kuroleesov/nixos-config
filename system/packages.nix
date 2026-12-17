@@ -1,6 +1,43 @@
 # Пакеты для всех пользователей. Пользовательские пакеты и настройки приложений — в home/.
 { inputs, pkgs, ... }:
 
+let
+  # AgyClient скрывает системный заголовок только на Windows. Включаем это и на Linux.
+  agyclient =
+    inputs.agyclient.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
+      (old: {
+        postPatch = (old.postPatch or "") + ''
+          substituteInPlace lib/main.dart \
+            --replace-fail 'if (Platform.isWindows) {' 'if (Platform.isWindows || Platform.isLinux) {'
+        '';
+      });
+  appId = "dev.gitveu.agy_client";
+
+  # Во flake AgyClient нет ярлыка. Из Antigravity берём только сервер, без интерфейса Hub.
+  agyclientDesktop = pkgs.symlinkJoin {
+    inherit (agyclient) name;
+    paths = [
+      agyclient
+      (pkgs.makeDesktopItem {
+        name = appId;
+        desktopName = "AgyClient";
+        exec = "agy_client";
+        icon = appId;
+        startupWMClass = appId;
+        categories = [ "Development" ];
+      })
+    ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      install -Dm644 ${inputs.agyclient}/docs/images/agyclient.svg \
+        "$out/share/icons/hicolor/scalable/apps/${appId}.svg"
+      install -Dm755 ${pkgs.antigravity-hub}/share/antigravity/resources/bin/language_server \
+        "$out/libexec/agyclient/language_server"
+      wrapProgram "$out/bin/agy_client" \
+        --set-default AGY_LANGUAGE_SERVER_BIN "$out/libexec/agyclient/language_server"
+    '';
+  };
+in
 {
   services.usbmuxd.enable = true;
 
@@ -30,7 +67,7 @@
     python3Packages.pip
     vscode
     chatgpt
-    antigravity-hub # приложение Antigravity (менеджер агентов), не IDE
+    agyclientDesktop
     claude-code
     codex # в PATH для /astra-review (делегация ревью в ChatGPT)
     bubblewrap # bwrap для песочницы Codex
