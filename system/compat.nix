@@ -164,6 +164,8 @@ in
 
   # Шрифты, иконки и темы по FHS-путям: AppImage, Steam-игры, Wine ищут их ровно в /usr/share/*
   fonts.fontDir.enable = true; # источник для /usr/share/fonts
+  # fontDir вшивает свой путь шрифтов в Xwayland, и тот компилируется локально; пустой путь даёт сборку из кэша
+  programs.xwayland.defaultFontPath = "";
   system.fsPackages = [ pkgs.bindfs ];
   fileSystems = {
     "/usr/share/fonts" = {

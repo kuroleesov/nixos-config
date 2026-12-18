@@ -65,8 +65,6 @@ in
     nodejs
     python3
     python3Packages.pip
-    vscode
-    chatgpt
     agyclientDesktop
     claude-code
     codex # в PATH для /astra-review (делегация ревью в ChatGPT)
@@ -74,7 +72,6 @@ in
 
     # Общение, заметки и дизайн
     figma-linux
-    vesktop
     discord
     fluxer-bin
     nicotine-plus
@@ -87,7 +84,6 @@ in
     cava
     easyeffects
     spotifast
-    davinci-resolve
     prismlauncher
     deadlock-mod-manager
 
@@ -109,7 +105,7 @@ in
     pciutils # lspci
     usbutils # lsusb
     parted
-    androidenv.androidPkgs.platform-tools # adb и fastboot
+    android-tools # adb и fastboot (свободная сборка из кэша, без локальной перепаковки SDK)
 
     # Nix
     nix-output-monitor

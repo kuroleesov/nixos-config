@@ -2,6 +2,8 @@
 {
   time.timeZone = "Europe/Moscow";
   i18n.defaultLocale = "en_US.UTF-8";
+  # Все локали: готовый glibc-locales из кэша вместо локальной сборки под выбранные (архив и так в системе через zoom)
+  i18n.supportedLocales = [ "all" ];
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "ru_RU.UTF-8";
     LC_IDENTIFICATION = "ru_RU.UTF-8";

@@ -98,8 +98,8 @@ The login screen is SDDM (SilentSDDM theme), and the default session is Hyprland
 | `Super + 1` … `Super + 0` | Go to workspace 1-10 |
 | `Super + Alt + 1` … `0` / `Super + Shift + 1` … `0` | Move window to workspace / move without following |
 | `Super + arrows` / `Super + Shift + arrows` | Focus / move window |
-| `Super + S` | Scratchpad workspace for OBS Studio, Claude and ChatGPT |
-| `Super + A` / `Super + D` / `Super + R` / `Super + M` | Open or toggle the workspaces for AyuGram / Vesktop / Obsidian / Spotifast |
+| `Super + S` | Scratchpad workspace for OBS Studio and Claude |
+| `Super + A` / `Super + D` / `Super + R` / `Super + M` | Open or toggle the workspaces for AyuGram / Discord / Obsidian / Spotifast |
 | `Ctrl + Shift + Esc` | btop |
 | `Ctrl + Alt + V` | PipeWire volume controls (pwvucontrol) |
 | `Super + N` / `Super + K` | Sidebar with notifications / all panels |
